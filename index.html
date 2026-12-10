@@ -200,6 +200,11 @@ em { font-style: italic; }
 @media (max-width: 760px) { body { font-size: 16px; } }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-2); font-size: 17px; font-weight: 400; line-height: 1.55; letter-spacing: 0; text-transform: none; font-style: normal; max-width: 62ch; }
@@ -267,8 +272,8 @@ textarea.m-field__control { min-height: 110px; resize: vertical; }
 @layer sections {
 #nav { position: fixed; z-index: 50; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 28px; padding: 14px calc(var(--space-1) + 18px); transition: transform .5s cubic-bezier(.6, 0, .2, 1); }
 #nav::before { content: ""; position: absolute; inset: var(--space-1) var(--space-1) 0; border-radius: var(--radius-2); background: var(--color-2); opacity: 0; transition: opacity .35s; z-index: -1; }
-#nav.is-scrolled::before { opacity: 1; }
-#nav.is-hidden { transform: translateY(-115%); }
+:root #nav:where(#nav:has(> .nav-mark-1):has(> .nav-mark-1.is-in))::before { opacity: 1; }
+:root #nav:where(#nav[data-8b-hidden]) { transform: translateY(-115%); }
 #nav .nav__brand { display: inline-flex; align-items: center; gap: 10px; color: var(--color-3); text-decoration: none; font-family: var(--font-1); font-size: 30px; font-weight: 380; letter-spacing: -.03em; line-height: 1; }
 #nav .nav__mark { position: relative; width: 26px; height: 18px; }
 #nav .nav__mark i { position: absolute; top: 0; width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; }
@@ -292,6 +297,10 @@ textarea.m-field__control { min-height: 110px; resize: vertical; }
   #nav .m-icon { height: 44px; }
 }
 }
+@layer sections {
+#nav #menu[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #nav :where(#menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -349,18 +358,6 @@ textarea.m-field__control { min-height: 110px; resize: vertical; }
 #opening .opening__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 #opening .opening__photo--feet { grid-column: 6 / 9; grid-row: 2; }
 #opening .opening__photo--dress { grid-column: 9 / 13; grid-row: 1 / 3; }
-
-@media (prefers-reduced-motion: no-preference) {
-  #opening .opening__in { animation: opening-tile .95s cubic-bezier(.2, .75, .2, 1) backwards; }
-  #opening .opening__field .opening__in { animation-delay: .08s; }
-  #opening .opening__values .opening__in { animation-delay: .16s; }
-  #opening .opening__head { animation: opening-head .9s .1s cubic-bezier(.2, .75, .2, 1) backwards; }
-  #opening .opening__drift { animation: opening-drift 6.5s ease-in-out infinite alternate; }
-  #opening .opening__pills > li { animation: opening-bob 3.6s ease-in-out infinite alternate; }
-  #opening .opening__pills > li:nth-child(2n) { animation-delay: -1.2s; animation-duration: 4.2s; }
-  #opening .opening__pills > li:nth-child(3n) { animation-delay: -2.1s; }
-  #opening [data-loop].is-paused, #opening [data-loop].is-paused > li { animation-play-state: paused; }
-}
 @keyframes opening-tile { from { clip-path: inset(5% 5% 5% 5% round var(--radius-1)); transform: translateY(26px); } }
 @keyframes opening-head { from { transform: translateY(20px); } }
 @keyframes opening-drift {
@@ -403,11 +400,11 @@ textarea.m-field__control { min-height: 110px; resize: vertical; }
 </style>
 <style data-8b-part="section:rooms">
 @layer sections {
-#rooms { display: grid; gap: var(--space-1); padding: var(--space-1); }
+#rooms { --rooms-strip: 56px; --rooms-band-h: max(470px, 64svh); display: grid; gap: var(--space-1); padding: var(--space-1); }
 #rooms .rooms__intro { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: end; padding: clamp(28px, 3.4vw, 52px); }
 #rooms .rooms__intro .m-text { color: color-mix(in oklab, var(--color-3) 84%, var(--color-2)); }
 #rooms .rooms__bands { display: grid; gap: var(--space-1); }
-#rooms .rooms__band { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: 56px minmax(0, 1fr); min-height: max(470px, 64svh); border-radius: var(--radius-1); overflow: hidden; background: var(--color-3); color: var(--color-1); }
+#rooms .rooms__band { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: var(--rooms-strip) minmax(0, 1fr); min-height: var(--rooms-band-h); border-radius: var(--radius-1); overflow: hidden; background: var(--color-3); color: var(--color-1); }
 #rooms .rooms__band--blush { background: var(--color-4); }
 #rooms .rooms__band--coral { background: var(--color-5); }
 #rooms .rooms__band--ember { background: var(--color-6); color: var(--color-3); }
@@ -427,7 +424,8 @@ textarea.m-field__control { min-height: 110px; resize: vertical; }
 #rooms .rooms__list li { padding: 16px 0; border-top: 1px solid color-mix(in oklab, var(--color-1) 16%, transparent); }
 @media (max-width: 760px) {
   #rooms .rooms__intro, #rooms .rooms__every { grid-template-columns: 1fr; }
-  #rooms .rooms__band { grid-template-columns: 1fr; grid-template-rows: 48px 220px auto; min-height: max(520px, 66svh); }
+  #rooms { --rooms-strip: 48px; --rooms-band-h: max(520px, 66svh); }
+  #rooms .rooms__band { grid-template-columns: 1fr; grid-template-rows: var(--rooms-strip) 220px auto; }
   #rooms .rooms__name { font-size: 25px; }
   #rooms .rooms__strip .m-text-4 { font-size: 13px; }
   #rooms .rooms__photo { grid-row: 2; margin: 0 var(--space-1); }
@@ -491,7 +489,7 @@ textarea.m-field__control { min-height: 110px; resize: vertical; }
 #rhythm .rhythm__phases { padding: clamp(28px, 3.4vw, 52px); }
 #rhythm .rhythm__intro { display: grid; gap: 20px; padding-bottom: 28px; }
 #rhythm .rhythm__intro .m-text { color: color-mix(in oklab, var(--color-3) 84%, var(--color-2)); }
-#rhythm .rhythm__phase { display: grid; align-content: center; justify-items: start; gap: 16px; min-height: 60svh; padding: 36px 0; border-top: 1px solid color-mix(in oklab, var(--color-3) 16%, transparent); }
+#rhythm .rhythm__phase { position: relative; display: grid; align-content: center; justify-items: start; gap: 16px; min-height: 60svh; padding: 36px 0; border-top: 1px solid color-mix(in oklab, var(--color-3) 16%, transparent); }
 #rhythm .rhythm__phase .m-text-4 { color: color-mix(in oklab, var(--color-3) 76%, var(--color-2)); }
 #rhythm .rhythm__phase .m-text { color: color-mix(in oklab, var(--color-3) 88%, var(--color-2)); }
 @media (max-width: 760px) {
@@ -562,6 +560,9 @@ textarea.m-field__control { min-height: 110px; resize: vertical; }
 #classes .classes__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; color: color-mix(in oklab, var(--color-1) 76%, var(--color-3)); }
 @media (max-width: 960px) { #classes .classes__track { grid-template-columns: 1fr 1fr; } #classes .classes__track > li, #classes .classes__track > li:nth-child(n + 4) { grid-column: auto; } }
 @media (max-width: 760px) { #classes .classes__track { grid-template-columns: 1fr; } #classes .classes__tile { min-height: 420px; } }
+}
+@layer sections {
+#classes .classes-stage-room { display: contents; }
 }
 </style>
 <style data-8b-part="section:stories">
@@ -636,40 +637,57 @@ textarea.m-field__control { min-height: 110px; resize: vertical; }
 @media (max-width: 760px) { #footer .footer__in { grid-template-columns: 1fr 1fr; } #footer .footer__brand { grid-column: 1 / -1; } }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-cb0991: linear(0, 0.1207, 0.2329, 0.3369, 0.433, 0.5215, 0.6026, 0.6767, 0.744, 0.8048, 0.8594, 0.908, 0.951, 0.9886, 1.0211, 1.0488, 1.072, 1.0909, 1.1059, 1.1171, 1.125, 1.1297, 1.1316, 1.131, 1.128, 1.123, 1.1164, 1.1083, 1.099, 1.0889, 1.0781, 1.0671, 1.056, 1.0452, 1.0349, 1.0254, 1.017, 1.01, 1.0046, 1.0012, 1); }
-[data-8b-live] [data-8b-motion~="rise"] { animation-name: motion-rise-translate, motion-rise-clippath; animation-duration: 0.95s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="rise"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="pop"] { animation-name: motion-pop-scale, motion-pop-rotate; animation-duration: 0.75s; animation-delay: 0s; animation-timing-function: var(--ease-cb0991); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="pop"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="veil"] img { animation-name: motion-veil-img-scale, motion-veil-img-filter; animation-duration: 1.3s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="veil"].is-in img { animation-play-state: running; }
+html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); --ease-616f6c: linear(0, 0.1066 2.2%, 0.2067 4.4%, 0.3004 6.6%, 0.3878 8.8%, 0.4693 11%, 0.5482 13.3%, 0.621 15.6%, 0.6879 17.9%, 0.7491 20.2%, 0.8071 22.6%, 0.8594 25%, 0.908 27.5%, 0.951 30%, 0.9886 32.5%, 1.0223 35.1%, 1.0508 37.7%, 1.072 40%, 1.0896 42.3%, 1.1043 44.7%, 1.116 47.2%, 1.1242 49.7%, 1.1295 52.3%, 1.1316 54.9%, 1.1308 57.7%, 1.1233 62.4%, 1.1076 67.7%, 1.088 72.7%, 1.0377 84.3%, 1.017 90%, 1.0043 95.2%, 1.0011 97.6%, 1); }
+[data-8b-motion~="rise"] { animation-name: motion-rise-translate, motion-rise-clippath; animation-duration: 0.95s; animation-delay: 0s; animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="rise"].is-in { animation-play-state: running; }
+[data-8b-motion~="pop"] { animation-name: motion-pop-scale, motion-pop-rotate; animation-duration: 0.75s; animation-delay: 0s; animation-timing-function: var(--ease-616f6c); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="pop"].is-in { animation-play-state: running; }
+[data-8b-motion~="veil"] img { animation-name: motion-veil-img-scale, motion-veil-img-filter; animation-duration: 1.3s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="veil"].is-in img { animation-play-state: running; }
 @keyframes motion-rise-translate { 0% { translate: 0px 40px; } 100% { translate: 0px 0px; } }
 @keyframes motion-rise-clippath { 0% { clip-path: inset(0% 0% 100%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
 @keyframes motion-pop-scale { 0% { scale: 0.6; } 100% { scale: 1; } }
 @keyframes motion-pop-rotate { 0% { rotate: -8deg; } 100% { rotate: 0deg; } }
 @keyframes motion-veil-img-scale { 0% { scale: 1.14; } 100% { scale: 1; } }
 @keyframes motion-veil-img-filter { 0% { filter: saturate(0.25) brightness(1.18); } 99.998% { filter: saturate(1) brightness(1); } 100% { filter: none; } }
+[data-8b-motion~="mark"] { display: block; position: absolute; inset-inline-start: 0; width: 0; height: 0; pointer-events: none; }
+}
 }
 </style>
-<style data-8b-part="scene:opening">
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --opening-ground-p { syntax: '<number>'; inherits: false; initial-value: 1; }
 @property --opening-m-arc-fill { syntax: '<number>'; inherits: true; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+  #opening .opening__in { animation: opening-tile .95s cubic-bezier(.2, .75, .2, 1) backwards; }
+  #opening .opening__field .opening__in { animation-delay: .08s; }
+  #opening .opening__values .opening__in { animation-delay: .16s; }
+  #opening .opening__head { animation: opening-head .9s .1s cubic-bezier(.2, .75, .2, 1) backwards; }
+  #opening .opening__drift { animation: opening-drift 6.5s ease-in-out infinite alternate; }
+  #opening .opening__pills > li { animation: opening-bob 3.6s ease-in-out infinite alternate; }
+  #opening .opening__pills > li:nth-child(2n) { animation-delay: -1.2s; animation-duration: 4.2s; }
+  #opening .opening__pills > li:nth-child(3n) { animation-delay: -2.1s; }
+}
 @layer scenes {
-[data-8b-live] #opening { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #opening .opening__ground, [data-8b-live] #opening .opening__ground-zoom, [data-8b-live] #opening .opening__face, [data-8b-live] #opening .opening__values, [data-8b-live] #opening .opening__swatches, [data-8b-live] #opening .opening__photo--dress, [data-8b-live] #opening .opening__statement, [data-8b-live] #opening .opening__card, [data-8b-live] #opening .opening__photo--feet, [data-8b-live] #opening .opening__swatches > a, [data-8b-live] #opening .m-arc { animation-timeline: --opening-t1; animation-fill-mode: both; }
-[data-8b-live] #opening .opening__ground { animation-name: opening-div-opening-ground-clippath; animation-range: cover 100vh cover calc(99.5% - 99vh); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-[data-8b-live] #opening .opening__ground-zoom { animation-name: opening-div-opening-ground-zoom-scale; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; transform: none; }
-[data-8b-live] #opening .opening__face, [data-8b-live] #opening .opening__values { animation-range: cover 100vh cover calc(62% - 24vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); transform: none; }
-[data-8b-live] #opening .opening__swatches, [data-8b-live] #opening .opening__photo--dress, [data-8b-live] #opening .opening__statement, [data-8b-live] #opening .opening__card, [data-8b-live] #opening .opening__photo--feet, [data-8b-live] #opening .opening__swatches > a { animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
-[data-8b-live] #opening .opening__swatches { animation-name: opening-nav-opening-swatches-translate; animation-range: cover calc(8% + 84vh) cover calc(80% - 60vh); transform: none; }
-[data-8b-live] #opening .opening__photo--dress { animation-name: opening-figure-opening-photo-translate; animation-range: cover calc(10% + 80vh) cover calc(80% - 60vh); transform: none; }
-[data-8b-live] #opening .opening__statement { animation-name: opening-div-opening-statement-translate; animation-range: cover calc(12% + 76vh) cover calc(80% - 60vh); transform: none; }
-[data-8b-live] #opening .opening__card { animation-name: opening-div-opening-card-translate; animation-range: cover calc(16% + 68vh) cover calc(80% - 60vh); transform: none; }
-[data-8b-live] #opening .opening__photo--feet { animation-name: opening-figure-opening-photo-translate-2; animation-range: cover calc(20% + 60vh) cover calc(80% - 60vh); transform: none; }
-[data-8b-live] #opening .opening__swatches > a { animation-name: opening-nav-opening-swatches-a-translate; animation-range: cover calc(30% + 7% * var(--i) + 40vh - 14vh * var(--i)) cover calc(60% + 7% * var(--i) - 20vh - 14vh * var(--i)); transform: none; }
-[data-8b-live] #opening .m-arc { animation-name: opening-div-m-arc---m-arc-fill; animation-range: cover 50% cover calc(95% - 90vh); animation-timing-function: linear; --m-arc-fill: var(--opening-m-arc-fill); }
-@keyframes opening-div-opening-ground-clippath { 0% { clip-path: inset(0px var(--opening-right) 0px var(--opening-left) round var(--opening-radius)); } 78.392% { clip-path: inset(0px); } 99.998% { clip-path: inset(0px); } 100% { clip-path: none; } }
+html { --ease-power1-inout: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); }
+#opening { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
+#opening .opening__ground, #opening .opening__ground-zoom, #opening .opening__face, #opening .opening__values, #opening .opening__swatches, #opening .opening__photo--dress, #opening .opening__statement, #opening .opening__card, #opening .opening__photo--feet, #opening .opening__swatches > a, #opening .m-arc { animation-timeline: --opening-t1; animation-fill-mode: both; }
+#opening .opening__ground { animation-range: cover 100vh cover calc(99.5% - 99vh); animation-timing-function: var(--ease-power1-inout); }
+#opening .opening__ground-zoom { animation-name: opening-div-opening-ground-zoom-scale; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; transform: none; }
+#opening .opening__face, #opening .opening__values { animation-range: cover 100vh cover calc(62% - 24vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); transform: none; }
+#opening .opening__swatches, #opening .opening__photo--dress, #opening .opening__statement, #opening .opening__card, #opening .opening__photo--feet, #opening .opening__swatches > a { animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+#opening .opening__swatches { animation-range: cover calc(8% + 84vh) cover calc(80% - 60vh); transform: none; }
+#opening .opening__photo--dress { animation-range: cover calc(10% + 80vh) cover calc(80% - 60vh); transform: none; }
+#opening .opening__statement { animation-range: cover calc(12% + 76vh) cover calc(80% - 60vh); transform: none; }
+#opening .opening__card { animation-range: cover calc(16% + 68vh) cover calc(80% - 60vh); transform: none; }
+#opening .opening__photo--feet { animation-range: cover calc(20% + 60vh) cover calc(80% - 60vh); transform: none; }
+#opening .opening__swatches > a { animation-name: opening-nav-opening-swatches-a-translate; animation-range: cover calc(30% + 7% * var(--i) + 40vh - 14vh * var(--i)) cover calc(60% + 7% * var(--i) - 20vh - 14vh * var(--i)); transform: none; }
+#opening .m-arc { animation-name: opening-div-m-arc---m-arc-fill; animation-range: cover 50% cover calc(95% - 90vh); animation-timing-function: linear; --m-arc-fill: var(--opening-m-arc-fill); }
+@keyframes opening-ground-p { 0% { --opening-ground-p: 0; } 78.392% { --opening-ground-p: 1; } 100% { --opening-ground-p: 1; } }
+@keyframes opening-div-opening-ground-clippath-m { 0% { clip-path: inset(0px 16% round var(--radius-1)); } 78.392% { clip-path: inset(0px); } 99.998% { clip-path: inset(0px); } 100% { clip-path: none; } }
 @keyframes opening-div-opening-ground-zoom-scale { 0% { scale: 1.4; } 100% { scale: 1.12; } }
 @keyframes opening-figure-opening-tile-translate-d { 0% { translate: 0px 0px; } 100% { translate: -7.5vw 0px; } }
 @keyframes opening-figure-opening-tile-translate-m { 0% { translate: 0px 0px; } 100% { translate: -5vw 0px; } }
@@ -680,135 +698,199 @@ textarea.m-field__control { min-height: 110px; resize: vertical; }
 @keyframes opening-div-opening-tile-translate-m { 0% { translate: 0px 0px; } 100% { translate: 5vw 0px; } }
 @keyframes opening-div-opening-tile-rotate-d { 0% { rotate: 0deg; } 100% { rotate: 7deg; } }
 @keyframes opening-div-opening-tile-rotate-m { 0% { rotate: 0deg; } 100% { rotate: 4deg; } }
-@keyframes opening-nav-opening-swatches-translate { 0% { translate: 0px 50vh; } 100% { translate: 0px 0px; } }
-@keyframes opening-figure-opening-photo-translate { 0% { translate: 0px 44vh; } 100% { translate: 0px 0px; } }
-@keyframes opening-div-opening-statement-translate { 0% { translate: 0px 34vh; } 100% { translate: 0px 0px; } }
-@keyframes opening-div-opening-card-translate { 0% { translate: 0px 62vh; } 100% { translate: 0px 0px; } }
-@keyframes opening-figure-opening-photo-translate-2 { 0% { translate: 0px 78vh; } 100% { translate: 0px 0px; } }
+@keyframes opening-nav-opening-swatches-translate-d { 0% { translate: 0px 51.465%; } 100% { translate: 0px 0px; } }
+@keyframes opening-nav-opening-swatches-translate-m { 0% { translate: 0px 50vh; } 100% { translate: 0px 0px; } }
+@keyframes opening-figure-opening-photo-translate-d { 0% { translate: 0px 45.289%; } 100% { translate: 0px 0px; } }
+@keyframes opening-figure-opening-photo-translate-m { 0% { translate: 0px 44vh; } 100% { translate: 0px 0px; } }
+@keyframes opening-div-opening-statement-translate-d { 0% { translate: 0px 69.352%; } 100% { translate: 0px 0px; } }
+@keyframes opening-div-opening-statement-translate-m { 0% { translate: 0px 34vh; } 100% { translate: 0px 0px; } }
+@keyframes opening-div-opening-card-translate-d { 0% { translate: 0px 132.792%; } 100% { translate: 0px 0px; } }
+@keyframes opening-div-opening-card-translate-m { 0% { translate: 0px 62vh; } 100% { translate: 0px 0px; } }
+@keyframes opening-figure-opening-photo-translate-2-d { 0% { translate: 0px 167.061%; } 100% { translate: 0px 0px; } }
+@keyframes opening-figure-opening-photo-translate-2-m { 0% { translate: 0px 78vh; } 100% { translate: 0px 0px; } }
 @keyframes opening-nav-opening-swatches-a-translate { 0% { translate: -104% 0px; } 100% { translate: 0px 0px; } }
 @keyframes opening-div-m-arc---m-arc-fill { 0% { --opening-m-arc-fill: 0; } 0.002% { --opening-m-arc-fill: 0.000222; } 100% { --opening-m-arc-fill: 1; } }
 @media (min-width: 961px) {
-  [data-8b-live] #opening .opening__face { animation-name: opening-figure-opening-tile-translate-d, opening-figure-opening-tile-rotate-d, opening-figure-opening-tile-scale; }
-  [data-8b-live] #opening .opening__values { animation-name: opening-div-opening-tile-translate-d, opening-div-opening-tile-rotate-d, opening-figure-opening-tile-scale; }
+  #opening .opening__ground { animation-name: opening-ground-p; clip-path: inset(0px calc((1 - var(--opening-ground-p)) * (100% - var(--opening-field-x, 0px) - var(--opening-field-w, 100%))) 0px calc((1 - var(--opening-ground-p)) * var(--opening-field-x, 0px)) round calc((1 - var(--opening-ground-p)) * var(--radius-1))); }
+  #opening .opening__face { animation-name: opening-figure-opening-tile-translate-d, opening-figure-opening-tile-rotate-d, opening-figure-opening-tile-scale; }
+  #opening .opening__values { animation-name: opening-div-opening-tile-translate-d, opening-div-opening-tile-rotate-d, opening-figure-opening-tile-scale; }
+  #opening .opening__swatches { animation-name: opening-nav-opening-swatches-translate-d; }
+  #opening .opening__photo--dress { animation-name: opening-figure-opening-photo-translate-d; }
+  #opening .opening__statement { animation-name: opening-div-opening-statement-translate-d; }
+  #opening .opening__card { animation-name: opening-div-opening-card-translate-d; }
+  #opening .opening__photo--feet { animation-name: opening-figure-opening-photo-translate-2-d; }
 }
 @media (max-width: 960px) {
-  [data-8b-live] #opening .opening__face { animation-name: opening-figure-opening-tile-translate-m, opening-figure-opening-tile-rotate-m, opening-figure-opening-tile-scale; }
-  [data-8b-live] #opening .opening__values { animation-name: opening-div-opening-tile-translate-m, opening-div-opening-tile-rotate-m, opening-figure-opening-tile-scale; }
+  #opening .opening__ground { animation-name: opening-div-opening-ground-clippath-m; }
+  #opening .opening__face { animation-name: opening-figure-opening-tile-translate-m, opening-figure-opening-tile-rotate-m, opening-figure-opening-tile-scale; }
+  #opening .opening__values { animation-name: opening-div-opening-tile-translate-m, opening-div-opening-tile-rotate-m, opening-figure-opening-tile-scale; }
+  #opening .opening__swatches { animation-name: opening-nav-opening-swatches-translate-m; }
+  #opening .opening__photo--dress { animation-name: opening-figure-opening-photo-translate-m; }
+  #opening .opening__statement { animation-name: opening-div-opening-statement-translate-m; }
+  #opening .opening__card { animation-name: opening-div-opening-card-translate-m; }
+  #opening .opening__photo--feet { animation-name: opening-figure-opening-photo-translate-2-m; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:rooms">
+<style data-8b-part="scene:rooms" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --rooms-shift { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --rooms-open { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --rooms-tail { syntax: '<number>'; inherits: false; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-  [data-8b-live] #rooms .rooms__band, [data-8b-live] #rooms .rooms__every { will-change: transform; }
+#rooms { timeline-scope: --rooms-bands; --rooms-line: calc(var(--nav-h, 0px) + var(--space-1)); }
+#rooms .rooms__bands { view-timeline: --rooms-bands block; view-timeline-inset: var(--rooms-line) 0px; }
+#rooms .rooms__band { view-timeline: --rooms-band block; view-timeline-inset: var(--rooms-line) 0px; animation-name: rooms-shift; animation-duration: auto; animation-timeline: --rooms-band; animation-range: exit-crossing calc(-1 * max(var(--i), 2) * (100% + var(--space-1))) exit-crossing calc(-100% - var(--space-1)); animation-timing-function: linear; animation-fill-mode: both; translate: 0 calc(var(--rooms-shift) * max(var(--i) - 1, 0) * (var(--rooms-strip) - 100%)); }
+#rooms .rooms__band:not(:first-child) { animation-name: rooms-shift, rooms-open; animation-timeline: --rooms-band, --rooms-band; animation-range: exit-crossing calc(-1 * max(var(--i), 2) * (100% + var(--space-1))) exit-crossing calc(-100% - var(--space-1)), exit-crossing calc(-100% - var(--space-1)) exit-crossing 0%; }
+#rooms .rooms__band:not(:first-child) .rooms__photo img { scale: calc(1.16 - .16 * var(--rooms-open)); }
+#rooms .rooms__every { animation-name: rooms-tail; animation-duration: auto; animation-timeline: --rooms-bands; animation-range: exit-crossing 0% exit-crossing max(1px, 100% - var(--rooms-band-h)); animation-timing-function: linear; animation-fill-mode: both; translate: 0 calc(-1 * var(--rooms-tail) * max(0px, var(--rooms-bands-h, 0px) - var(--rooms-band-h)) * (var(--rooms-band-h) - var(--rooms-strip)) / (var(--rooms-band-h) + var(--space-1))); }
+@keyframes rooms-shift { 0% { --rooms-shift: 1; } 100% { --rooms-shift: 0; } }
+@keyframes rooms-open { 0% { --rooms-open: 0; clip-path: inset(0px 0px calc(100% - var(--rooms-strip)) 0px round var(--radius-1)); } 99.99% { --rooms-open: 1; clip-path: inset(0px 0px 0px 0px round var(--radius-1)); } 100% { --rooms-open: 1; clip-path: none; } }
+@keyframes rooms-tail { 0% { --rooms-tail: 1; } 100% { --rooms-tail: 0; } }
+}
 }
 </style>
-<style data-8b-part="scene:team">
+<style data-8b-part="scene:team" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --team-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #team .team__field { view-timeline: --team-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #team .team__pill { animation-name: team-pill; animation-timeline: --team-t1; animation-range: cover calc(12vh + (50% - 10vh) * var(--team-at) / 1.2) cover calc(12vh + (50% - 10vh) * (var(--team-at) + 1) / 1.2); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
-[data-8b-live] #team .team__pill--team { animation-name: team-pill, team-pill-ground; animation-timeline: --team-t1; animation-range: cover calc(12vh + (50% - 10vh) * var(--team-at) / 1.2) cover calc(12vh + (50% - 10vh) * (var(--team-at) + 1) / 1.2), cover calc(29.1667% + 6.1667vh) cover calc(41.6667% + 3.6667vh); animation-timing-function: var(--ease-power2-inout), linear; }
-@keyframes team-pill { 0% { translate: var(--team-x) var(--team-y); rotate: var(--team-turn); } 100% { translate: 0px 0px; rotate: 0deg; } }
-@keyframes team-pill-ground { 0% { background-color: var(--color-3); } }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#team .team__field { view-timeline: --team-t1 block; view-timeline-inset: 0; }
+#team .team__pill { animation-name: team-pill; animation-timeline: --team-t1; animation-range: cover calc(2.0833% * var(--i) + 12vh - .41667vh * var(--i)) cover calc(41.6667% + 2.0833% * var(--i) + 3.6667vh - .41667vh * var(--i)); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; translate: calc(var(--team-p) * (clamp(0px, var(--team-a, .5) * var(--team-field-cw, 0px) - var(--team-pill-w, 0px) / 2, max(0px, var(--team-field-cw, 0px) - var(--team-pill-w, 0px))) - var(--team-pill-x, 0px) + var(--team-field-x, 0px))) calc(var(--team-p) * (clamp(0px, var(--team-b, .5) * var(--team-field-ch, 0px) - var(--team-pill-h, 0px) / 2, max(0px, var(--team-field-ch, 0px) - var(--team-pill-h, 0px))) - var(--team-pill-y, 0px) + var(--team-field-y, 0px))); rotate: calc(var(--team-p) * var(--team-turn, 0) * 1deg); }
+#team .team__pill--team { animation-timeline: --team-t1, --team-t1; animation-range: cover calc(2.0833% * var(--i) + 12vh - .41667vh * var(--i)) cover calc(41.6667% + 2.0833% * var(--i) + 3.6667vh - .41667vh * var(--i)), cover calc(29.1667% + 6.1667vh) cover calc(41.6667% + 3.6667vh); animation-timing-function: var(--ease-power2-inout), linear; }
+#team .m-pill-2 { animation-name: team-pill, team-span-m-pill-2-backgroundcolor; }
+#team .m-pill-3 { animation-name: team-pill, team-span-m-pill-3-backgroundcolor; }
+#team .m-pill-7 { animation-name: team-pill, team-span-m-pill-7-backgroundcolor; }
+#team .team__field > ul:nth-of-type(1) > li:nth-of-type(1) > .team__pill { --team-a: 0.86248; --team-b: 0.0891; --team-turn: 24.487; }
+#team .team__field > ul:nth-of-type(1) > li:nth-of-type(2) > .team__pill { --team-a: 0.38504; --team-b: 0.16512; --team-turn: 21.16; }
+#team .team__field > ul:nth-of-type(1) > li:nth-of-type(3) > .team__pill { --team-a: 0.04776; --team-b: 0.58536; --team-turn: 3.395; }
+#team .team__field > ul:nth-of-type(1) > li:nth-of-type(4) > .team__pill { --team-a: 0.37654; --team-b: 0.36125; --team-turn: -17.195; }
+#team .team__field > ul:nth-of-type(1) > li:nth-of-type(5) > .team__pill { --team-a: 0.19657; --team-b: 0.0471; --team-turn: -7.534; }
+#team .team__field > ul:nth-of-type(2) > li:nth-of-type(1) > .team__pill { --team-a: 0.84772; --team-b: 0.65377; --team-turn: 23.763; }
+#team .team__field > ul:nth-of-type(2) > li:nth-of-type(2) > .team__pill { --team-a: 0.6276; --team-b: 0.56647; --team-turn: -5.285; }
+#team .team__field > ul:nth-of-type(2) > li:nth-of-type(3) > .team__pill { --team-a: 0.58713; --team-b: 0.10128; --team-turn: -4.259; }
+#team .team__field > ul:nth-of-type(2) > li:nth-of-type(4) > .team__pill { --team-a: 0.5957; --team-b: 0.88054; --team-turn: 6.386; }
+#team .team__field > ul:nth-of-type(2) > li:nth-of-type(5) > .team__pill { --team-a: 0.07832; --team-b: 0.44614; --team-turn: -2.361; }
+#team .team__field > ul:nth-of-type(3) > li:nth-of-type(1) > .team__pill { --team-a: 0.43853; --team-b: 0.64865; --team-turn: 7.524; }
+#team .team__field > ul:nth-of-type(3) > li:nth-of-type(2) > .team__pill { --team-a: 0.62784; --team-b: 0.37587; --team-turn: 10.584; }
+#team .team__field > ul:nth-of-type(3) > li:nth-of-type(3) > .team__pill { --team-a: 0.45193; --team-b: 0.85693; --team-turn: 11.661; }
+#team .team__field > ul:nth-of-type(3) > li:nth-of-type(4) > .team__pill { --team-a: 0.83145; --team-b: 0.3902; --team-turn: -8.367; }
+#team .team__field > ul:nth-of-type(3) > li:nth-of-type(5) > .team__pill { --team-a: 0.09535; --team-b: 0.856; --team-turn: 16.504; }
+@keyframes team-pill { 0% { --team-p: 1; } 100% { --team-p: 0; } }
+@keyframes team-span-m-pill-2-backgroundcolor { 0% { background-color: var(--color-3); } 100% { background-color: var(--color-4); } }
+@keyframes team-span-m-pill-3-backgroundcolor { 0% { background-color: var(--color-3); } 100% { background-color: var(--color-8); } }
+@keyframes team-span-m-pill-7-backgroundcolor { 0% { background-color: var(--color-3); } 100% { background-color: var(--color-7); } }
+}
 }
 </style>
-<style data-8b-part="scene:rhythm">
+<style data-8b-part="scene:rhythm" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
 @property --rhythm-m-arc-fill { syntax: '<number>'; inherits: true; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  [data-8b-live] #rhythm .rhythm__default { display: none; }
-  [data-8b-live] #rhythm .rhythm__label { display: grid; opacity: 0; transform: translateY(14px); transition: opacity .45s, transform .45s cubic-bezier(.2, .7, .2, 1); }
-  [data-8b-live] #rhythm .rhythm__label.is-active { opacity: 1; transform: none; }
-  [data-8b-live] #rhythm .rhythm__phase { opacity: .3; transition: opacity .5s; }
-  [data-8b-live] #rhythm .rhythm__phase.is-active { opacity: 1; }
-}
+  #rhythm .rhythm__default { display: none; }
+  #rhythm .rhythm__label { display: grid; opacity: 0; transform: translateY(14px); transition: opacity .45s, transform .45s cubic-bezier(.2, .7, .2, 1); }
+  #rhythm:not(:has(.rhythm__phase:nth-child(2) > .rhythm-mark.is-in)) .rhythm__label:nth-child(2),
+  #rhythm:has(.rhythm__phase:nth-child(2) > .rhythm-mark.is-in):not(:has(.rhythm__phase:nth-child(3) > .rhythm-mark.is-in)) .rhythm__label:nth-child(3),
+  #rhythm:has(.rhythm__phase:nth-child(3) > .rhythm-mark.is-in):not(:has(.rhythm__phase:nth-child(4) > .rhythm-mark.is-in)) .rhythm__label:nth-child(4),
+  #rhythm:has(.rhythm__phase:nth-child(4) > .rhythm-mark.is-in):not(:has(.rhythm__phase:nth-child(5) > .rhythm-mark.is-in)) .rhythm__label:nth-child(5),
+  #rhythm:has(.rhythm__phase:nth-child(5) > .rhythm-mark.is-in) .rhythm__label:nth-child(6) { opacity: 1; transform: none; }
+  #rhythm .rhythm__phase { opacity: .3; transition: opacity .5s; }
+  #rhythm .rhythm__phase:is(:first-child, :has(> .rhythm-mark.is-in)):not(:has(+ .rhythm__phase > .rhythm-mark.is-in)) { opacity: 1; }
+  @media (min-width: 761px) { #rhythm .rhythm-mark { top: 22vh; } }
 }
 @layer scenes {
-[data-8b-live] #rhythm { timeline-scope: --rhythm-t1; }
-[data-8b-live] #rhythm .rhythm__phases > ol { view-timeline: --rhythm-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #rhythm .rhythm__phases { overflow-x: clip; overflow-y: clip; }
-[data-8b-live] #rhythm .m-arc { animation-name: rhythm-div-m-arc---m-arc-fill; animation-timeline: --rhythm-t1; animation-timing-function: linear; animation-fill-mode: both; --m-arc-fill: var(--rhythm-m-arc-fill); }
+#rhythm { timeline-scope: --rhythm-t1; }
+#rhythm .rhythm__phases > ol { view-timeline: --rhythm-t1 block; view-timeline-inset: 0; }
+#rhythm .rhythm__phases { overflow-x: clip; overflow-y: clip; }
+#rhythm .m-arc { animation-name: rhythm-div-m-arc---m-arc-fill; animation-timeline: --rhythm-t1; animation-timing-function: linear; animation-fill-mode: both; --m-arc-fill: var(--rhythm-m-arc-fill); }
 @keyframes rhythm-div-m-arc---m-arc-fill { 0% { --rhythm-m-arc-fill: 0; } 0.002% { --rhythm-m-arc-fill: 0.0002; } 100% { --rhythm-m-arc-fill: 1; } }
 @media (min-width: 761px) {
-  [data-8b-live] #rhythm .m-arc { animation-range: cover 38vh cover calc(100% - 62vh); }
+  #rhythm .m-arc { animation-range: cover 38vh cover calc(100% - 62vh); }
 }
 @media (max-width: 760px) {
-  [data-8b-live] #rhythm .m-arc { animation-range: cover 16vh cover calc(100% - 84vh); }
+  #rhythm .m-arc { animation-range: cover 16vh cover calc(100% - 84vh); }
+}
 }
 }
 </style>
-<style data-8b-part="scene:after">
+<style data-8b-part="scene:after" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #after { view-timeline: --after-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #after .after__letter > div:is(:nth-of-type(2), :nth-of-type(4)), [data-8b-live] #after .m-surface-3 { animation-name: after-div-after-panel-rotatex, after-div-after-panel-translate; animation-range: cover 4vh cover 48vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
-[data-8b-live] #after .after__letter > div:nth-of-type(2) { view-timeline: --after-t2 block; view-timeline-inset: 0; animation-timeline: --after-t2; animation-fill-mode: both; transform: none; }
-[data-8b-live] #after .m-surface-3 { view-timeline: --after-t3 block; view-timeline-inset: 0; animation-timeline: --after-t3; animation-fill-mode: both; transform: none; }
-[data-8b-live] #after .after__letter > div:nth-of-type(4) { view-timeline: --after-t4 block; view-timeline-inset: 0; animation-timeline: --after-t4; animation-fill-mode: both; transform: none; }
-[data-8b-live] #after .after__photo > img { animation-name: after-figure-after-photo-img-scale; animation-timeline: --after-t1; animation-range: cover 0% cover calc(50% + 10vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#after { view-timeline: --after-t1 block; view-timeline-inset: 0; }
+#after .after__letter > div:is(:nth-of-type(2), :nth-of-type(4)), #after .m-surface-3 { animation-name: after-div-after-panel-rotatex, after-div-after-panel-translate; animation-range: cover 4vh cover 48vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+#after .after__letter > div:nth-of-type(2) { view-timeline: --after-t2 block; view-timeline-inset: 0; animation-timeline: --after-t2; animation-fill-mode: both; transform: none; }
+#after .m-surface-3 { view-timeline: --after-t3 block; view-timeline-inset: 0; animation-timeline: --after-t3; animation-fill-mode: both; transform: none; }
+#after .after__letter > div:nth-of-type(4) { view-timeline: --after-t4 block; view-timeline-inset: 0; animation-timeline: --after-t4; animation-fill-mode: both; transform: none; }
+#after .after__photo > img { animation-name: after-figure-after-photo-img-scale; animation-timeline: --after-t1; animation-range: cover 0% cover calc(50% + 10vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
 @keyframes after-figure-after-photo-img-scale { 0% { scale: 1.22; } 100% { scale: 1; } }
 @keyframes after-div-after-panel-rotatex { 0% { rotate: x -78deg; } 100% { rotate: x 0deg; } }
 @keyframes after-div-after-panel-translate { 0% { translate: 0px 30px; } 100% { translate: 0px 0px; } }
 }
-</style>
-<style data-8b-part="scene:classes">
-@layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  [data-8b-live] #classes { --classes-tile: min(34vw, 470px); }
-  [data-8b-live] #classes .classes__stage { height: 100svh; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding: var(--space-1) 0; overflow: clip; }
-  [data-8b-live] #classes .classes__track { display: flex; width: max-content; padding: 0 calc(50vw - var(--classes-tile) / 2 - var(--space-1)); }
-  [data-8b-live] #classes .classes__tile { width: var(--classes-tile); min-height: 0; }
-  [data-8b-live] #classes .classes__tile .classes__blur { opacity: 1; }
 }
+</style>
+<style data-8b-part="scene:classes" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --classes-p { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+  #classes { --classes-tile: min(34vw, 470px); }
+  #classes .classes__stage { height: 100svh; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding: var(--space-1) 0; overflow: clip; }
+  #classes .classes__track { display: flex; width: max-content; padding: 0 calc(50vw - var(--classes-tile) / 2 - var(--space-1)); }
+  #classes .classes__tile { width: var(--classes-tile); min-height: 0; }
+  #classes .classes__tile .classes__blur { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
-  [data-8b-live] #classes { --classes-tile: 78vw; }
+  #classes { --classes-tile: 78vw; }
 }
 }
 @layer scenes {
-[data-8b-live] #classes .classes-stage-room { view-timeline: --classes-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #classes .classes-stage-room > .classes-stage-room-space { height: var(--classes-travel); }
-[data-8b-live] #classes .classes__stage { position: sticky; top: 0%; }
-[data-8b-live] #classes .classes__track { animation-name: classes-track; animation-timeline: --classes-t1; animation-range: cover 100vh cover calc(100vh + var(--classes-travel)); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-@keyframes classes-track { 0% { translate: 0px 0px; } 100% { translate: calc(var(--classes-travel) * -1) 0px; } }
+#classes .classes-stage-room { display: block; view-timeline: --classes-t1 block; view-timeline-inset: 0; }
+#classes .classes__stage { position: sticky; top: 0%; }
+#classes .classes-stage-room > .classes-stage-room-space { display: block; height: max(1px, var(--classes-track-w, 100vw) - 100vw + 2 * var(--space-1)); }
+#classes .classes__track { animation-name: classes-track; animation-timeline: --classes-t1; animation-range: contain 0% contain 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; translate: calc(var(--classes-p) * (100vw - 2 * var(--space-1) - 100%)) 0px; }
+#classes .classes__track > .classes__tile { --classes-far: clamp(0, ((var(--classes-tile) + var(--space-1)) / var(--classes-tile) * abs(var(--i) - (var(--n) - 1) * var(--classes-p)) - .08) / .9, 1); }
+#classes .classes__track > .classes__tile > .classes__blur { opacity: var(--classes-far); }
+#classes .classes__track > .classes__tile > .classes__veil { opacity: calc(.55 * var(--classes-far)); }
+@keyframes classes-track { 0% { --classes-p: 0; } 100% { --classes-p: 1; } }
+}
 }
 </style>
-<style data-8b-part="scene:stories">
+<style data-8b-part="scene:stories" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  [data-8b-live] #stories .stories__card { position: sticky; top: calc(var(--nav-h, 78px) + var(--stories-i, 0) * 16px); }
-}
+  #stories .stories__card { position: sticky; top: calc(var(--nav-h, 78px) + var(--stories-i, 0) * 16px); }
 }
 @layer scenes {
-[data-8b-live] #stories { timeline-scope: --stories-t1, --stories-t2; }
-[data-8b-live] #stories .stories__list > article:nth-of-type(2) { view-timeline: --stories-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #stories .stories__list > article:nth-of-type(3) { view-timeline: --stories-t2 block; view-timeline-inset: 0; }
-[data-8b-live] #stories .stories__list > article:first-of-type > .stories__in, [data-8b-live] #stories .stories__list > article:first-of-type > .stories__in > .stories__dim, [data-8b-live] #stories .m-surface-3, [data-8b-live] #stories .m-surface-3 > .stories__dim { animation-range: cover 0% cover 70vh; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #stories .stories__list > article:first-of-type > .stories__in { animation-name: stories-div-stories-in-scale; animation-timeline: --stories-t1; transform: none; }
-[data-8b-live] #stories .stories__list > article:first-of-type > .stories__in > .stories__dim { animation-name: stories-span-stories-dim-opacity; animation-timeline: --stories-t1; }
-[data-8b-live] #stories .m-surface-3 { animation-name: stories-div-stories-in-scale; animation-timeline: --stories-t2; transform: none; }
-[data-8b-live] #stories .m-surface-3 > .stories__dim { animation-name: stories-span-stories-dim-opacity; animation-timeline: --stories-t2; }
+#stories { timeline-scope: --stories-t1, --stories-t2; }
+#stories .stories__list > article:nth-of-type(2) { view-timeline: --stories-t1 block; view-timeline-inset: 0; }
+#stories .stories__list > article:nth-of-type(3) { view-timeline: --stories-t2 block; view-timeline-inset: 0; }
+#stories .stories__list > article:first-of-type > .stories__in, #stories .stories__list > article:first-of-type > .stories__in > .stories__dim, #stories .m-surface-3, #stories .m-surface-3 > .stories__dim { animation-range: cover 0% cover 70vh; animation-timing-function: linear; animation-fill-mode: both; }
+#stories .stories__list > article:first-of-type > .stories__in { animation-name: stories-div-stories-in-scale; animation-timeline: --stories-t1; transform: none; }
+#stories .stories__list > article:first-of-type > .stories__in > .stories__dim { animation-name: stories-span-stories-dim-opacity; animation-timeline: --stories-t1; }
+#stories .m-surface-3 { animation-name: stories-div-stories-in-scale; animation-timeline: --stories-t2; transform: none; }
+#stories .m-surface-3 > .stories__dim { animation-name: stories-span-stories-dim-opacity; animation-timeline: --stories-t2; }
 @keyframes stories-div-stories-in-scale { 0% { scale: 1; } 100% { scale: 0.92; } }
 @keyframes stories-span-stories-dim-opacity { 0% { opacity: 0; } 100% { opacity: 0.5; } }
 }
+}
 </style>
-<style data-8b-part="scene:visit">
+<style data-8b-part="scene:visit" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #visit .visit__mark { view-timeline: --visit-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #visit .m-text-2, [data-8b-live] #visit .visit__drift { animation-timeline: --visit-t1; animation-range: cover 0% cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #visit .m-text-2 { animation-name: visit-p-m-text-2-fontweight; }
-[data-8b-live] #visit .visit__drift { animation-name: visit-div-visit-drift-rotate, visit-div-visit-drift-scale; transform: none; }
+#visit .visit__mark { view-timeline: --visit-t1 block; view-timeline-inset: 0; }
+#visit .m-text-2, #visit .visit__drift { animation-timeline: --visit-t1; animation-range: cover 0% cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; }
+#visit .m-text-2 { animation-name: visit-p-m-text-2-fontweight; }
+#visit .visit__drift { animation-name: visit-div-visit-drift-rotate, visit-div-visit-drift-scale; transform: none; }
 @keyframes visit-p-m-text-2-fontweight { 0% { font-weight: 300; } 100% { font-weight: 560; } }
 @keyframes visit-div-visit-drift-rotate { 0% { rotate: -14deg; } 100% { rotate: 0deg; } }
 @keyframes visit-div-visit-drift-scale { 0% { scale: 1.45; } 100% { scale: 1.1; } }
 }
+}
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Free HTML birth center website template with scroll animations and no libraries — Linnea Birth House","description":"Free HTML birth center website template with scroll animations and no libraries (GSAP build included), for midwife-led birth centers, maternity and doula practices. Soft serif type, blush and coral tiles. One HTML file, MIT, with AGENTS.md for Claude Code, Cursor and Codex. By 8B.","url":"https://8b.com/templates/linnea-house/","codeRepository":"https://github.com/8bsite/birth-center-website-template","license":"https://opensource.org/licenses/MIT","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true,"image":"https://8bsite.github.io/birth-center-website-template/previews/desktop.png","author":{"@type":"Organization","name":"8B","url":"https://8b.com/"}}</script>
 </head>
 <body>
 <!-- navigation: brand mark and name, five section links, a Book a visit button and a Menu button with a full-screen menu -->
-<header id="nav" class="nav" data-8b-section="navigation">
+<header id="nav" class="nav" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="320px" data-8b-box="nav@html">
   <a class="nav__brand" href="#opening" aria-label="Linnea Birth House, back to the top"><span class="nav__mark" aria-hidden="true"><i></i><i></i></span><span>Linnea</span></a>
   <nav class="nav__links" aria-label="Main">
     <a class="m-link" href="#rooms">Rooms</a>
@@ -818,9 +900,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <a class="m-link" href="#faq">Questions</a>
   </nav>
   <a class="m-btn nav__cta" href="#visit"><span class="m-btn__label">Book a visit</span></a>
-  <button class="m-icon nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="m-icon__label">Menu</span></button>
-  <div id="menu" class="menu" hidden>
-    <div class="menu__top"><span class="menu__word">Linnea</span><button class="m-icon menu__close" type="button"><span class="m-icon__label">Close</span></button></div>
+  <button class="m-icon nav__menu" type="button" popovertarget="menu"><span class="m-icon__label">Menu</span></button>
+  <div id="menu" class="menu" popover>
+    <div class="menu__top"><span class="menu__word">Linnea</span><button class="m-icon menu__close" type="button" popovertarget="menu" popovertargetaction="hide" autofocus><span class="m-icon__label">Close</span></button></div>
     <nav class="menu__links" aria-label="Menu">
       <a href="#rooms">Rooms</a>
       <a href="#team">Midwives</a>
@@ -831,7 +913,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </nav>
     <p class="m-text-4">Labour line, any hour: <a data-8b-placeholder="phone" class="m-link" href="tel:+441310000001">0131 000 0001</a></p>
   </div>
-</header>
+<span class="mark nav-mark-1" data-8b-motion="mark" data-8b-enter="0% toggle" style="top: 40px" aria-hidden="true" hidden></span></header>
 
 <main>
 <!-- opening: three tiles with a portrait, the h1 over a drifting flower photo and a values tile, then a second screen with six room swatches, a statement, a visits dial and two photos (animation: scene:opening) -->
@@ -841,7 +923,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <figure class="opening__tile opening__face">
         <div class="opening__in"><img srcset="https://images.unsplash.com/photo-1786874228053-886559a4bc25?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTN8fHdvbWFuJTIwc21pbGluZyUyMHJlZCUyMGRyZXNzJTIwcG9ydHJhaXR8ZW58MXwxfHx8MTc5MTQ1NDMxNHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=270&amp;q=60 270w, https://images.unsplash.com/photo-1786874228053-886559a4bc25?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTN8fHdvbWFuJTIwc21pbGluZyUyMHJlZCUyMGRyZXNzJTIwcG9ydHJhaXR8ZW58MXwxfHx8MTc5MTQ1NDMxNHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=480&amp;q=60 480w" sizes="(max-width: 767px) 90px, 38vw" src="https://images.unsplash.com/photo-1786874228053-886559a4bc25?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTN8fHdvbWFuJTIwc21pbGluZyUyMHJlZCUyMGRyZXNzJTIwcG9ydHJhaXR8ZW58MXwxfHx8MTc5MTQ1NDMxNHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=480&amp;q=60" width="800" height="1200" alt="A woman in a red dress smiling up into warm light"></div>
       </figure>
-      <div class="opening__tile opening__field">
+      <div class="opening__tile opening__field" data-8b-box="opening-field@section">
         <div class="opening__in">
           <div class="opening__drift" data-loop><img fetchpriority="high" class="opening__petals" src="https://images.unsplash.com/photo-1733208660872-29fdbe49c70f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8cGluayUyMGZsb3dlciUyMGJsdWUlMjBza3l8ZW58MXwwfHx8MTc5MTQ1NDM1OHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" width="1200" height="800" alt=""></div>
           <div class="opening__veil"></div>
@@ -860,7 +942,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </div>
       <div class="opening__tile opening__values">
         <div class="opening__in">
-          <ul class="opening__pills" data-loop data-8b-items=":scope > li">
+          <ul class="opening__pills" data-loop data-8b-items>
             <li><span class="m-pill">Midwife-led</span></li>
             <li><span class="m-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5c3.2 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.3-6 5.5-10z"/></svg></span></li>
             <li><span class="m-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></span></li>
@@ -879,7 +961,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="opening__screen opening__screen--2">
     <div class="opening__ground"><div class="opening__ground-zoom"><img class="opening__ground-img" src="https://images.unsplash.com/photo-1733208660872-29fdbe49c70f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8cGluayUyMGZsb3dlciUyMGJsdWUlMjBza3l8ZW58MXwwfHx8MTc5MTQ1NDM1OHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" width="1200" height="800" alt=""></div></div>
     <div class="opening__grid">
-      <nav class="opening__swatches" aria-label="The six rooms" data-8b-items=":scope > a">
+      <nav class="opening__swatches" aria-label="The six rooms" data-8b-items>
         <a href="#room-milk">Milk</a>
         <a href="#room-blush">Blush</a>
         <a href="#room-coral">Coral</a>
@@ -915,11 +997,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="rooms-title" class="m-text-3" data-8b-motion="rise" data-8b-enter="90%">Six rooms, each named for the light it keeps</h2>
     <p class="m-text">Every room has a door that closes, a pool or a deep bath, a low double bed for afterwards and a light you can dim to almost nothing. Choose one at your 34-week visit; we keep it ready for you when labour starts.</p>
   </div>
-  <ol class="rooms__bands" data-8b-items=":scope > .rooms__band">
+  <ol class="rooms__bands" data-8b-items data-8b-box="rooms-bands@section">
     <li class="rooms__band rooms__band--milk" id="room-milk">
       <div class="rooms__strip"><h3 class="m-text-3 rooms__name">Milk</h3><p class="m-text-4">Room 1 · the deepest pool</p></div>
       <div class="rooms__body">
-        <ul class="rooms__facts" data-8b-items=":scope > li"><li><span class="m-pill-6">Birth pool</span></li><li><span class="m-pill-6">North light</span></li><li><span class="m-pill-6">Garden door</span></li></ul>
+        <ul class="rooms__facts" data-8b-items><li><span class="m-pill-6">Birth pool</span></li><li><span class="m-pill-6">North light</span></li><li><span class="m-pill-6">Garden door</span></li></ul>
         <p class="m-text-5">The palest room, with the pool under a tall north window. Most first births here begin in Milk.</p>
       </div>
       <figure class="rooms__photo"><img src="https://images.unsplash.com/photo-1778936317499-2f21de6baab6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8YmF0aHR1YiUyMHNvZnQlMjBsaWdodCUyMHdpbmRvd3xlbnwxfDB8fHwxNzkxNDU0MzYwfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=670&amp;q=60" width="1200" height="800" alt="A white freestanding bath under a tall window with sheer curtains" loading="lazy"></figure>
@@ -927,42 +1009,42 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <li class="rooms__band rooms__band--blush" id="room-blush">
       <div class="rooms__strip"><h3 class="m-text-3 rooms__name">Blush</h3><p class="m-text-4">Room 2 · low bed, warm walls</p></div>
       <div class="rooms__body">
-        <ul class="rooms__facts" data-8b-items=":scope > li"><li><span class="m-pill-6">Birth pool</span></li><li><span class="m-pill-6">Double bed</span></li><li><span class="m-pill-6">Birth stool</span></li></ul>
+        <ul class="rooms__facts" data-8b-items><li><span class="m-pill-6">Birth pool</span></li><li><span class="m-pill-6">Double bed</span></li><li><span class="m-pill-6">Birth stool</span></li></ul>
         <p class="m-text-5">Late sun comes through the west window. The bed stays low, so you can kneel and lean against it.</p>
       </div>
-      <figure class="rooms__photo"><img src="https://images.unsplash.com/photo-1697120176674-46b83405ec63?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fGJlZHJvb20lMjBzb2Z0JTIwbW9ybmluZyUyMGxpZ2h0JTIwbGluZW58ZW58MXwwfHx8MTc5MTQ1NDM2Mnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=780&amp;q=60" width="1200" height="800" alt="Warm evening light across white pillows on a low bed" loading="lazy"></figure>
+      <figure class="rooms__photo"><img src="https://images.unsplash.com/photo-1697120176674-46b83405ec63?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fGJlZHJvb20lMjBzb2Z0JTIwbW9ybmluZyUyMGxpZ2h0JTIwbGluZW58ZW58MXwwfHx8MTc5MTQ1NDM2Mnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=670&amp;q=60" width="1200" height="800" alt="Warm evening light across white pillows on a low bed" loading="lazy"></figure>
     </li>
     <li class="rooms__band rooms__band--coral" id="room-coral">
       <div class="rooms__strip"><h3 class="m-text-3 rooms__name">Coral</h3><p class="m-text-4">Room 3 · the quiet one</p></div>
       <div class="rooms__body">
-        <ul class="rooms__facts" data-8b-items=":scope > li"><li><span class="m-pill-6">Deep bath</span></li><li><span class="m-pill-6">Sling and rope</span></li><li><span class="m-pill-6">Linen blinds</span></li></ul>
+        <ul class="rooms__facts" data-8b-items><li><span class="m-pill-6">Deep bath</span></li><li><span class="m-pill-6">Sling and rope</span></li><li><span class="m-pill-6">Linen blinds</span></li></ul>
         <p class="m-text-5">At the back of the house, away from the street. Linen blinds soften the morning to a glow.</p>
       </div>
-      <figure class="rooms__photo"><img src="https://images.unsplash.com/photo-1623658423238-8307df454e11?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTd8fGN1cnRhaW4lMjBzdW5saWdodCUyMHdpbmRvd3xlbnwxfDB8fHwxNzkxNDU0MzY0fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=780&amp;q=60" width="1200" height="800" alt="Linen curtains with soft sunlight falling across a floor" loading="lazy"></figure>
+      <figure class="rooms__photo"><img src="https://images.unsplash.com/photo-1623658423238-8307df454e11?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTd8fGN1cnRhaW4lMjBzdW5saWdodCUyMHdpbmRvd3xlbnwxfDB8fHwxNzkxNDU0MzY0fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=670&amp;q=60" width="1200" height="800" alt="Linen curtains with soft sunlight falling across a floor" loading="lazy"></figure>
     </li>
     <li class="rooms__band rooms__band--ember" id="room-ember">
       <div class="rooms__strip"><h3 class="m-text-3 rooms__name">Ember</h3><p class="m-text-4">Room 4 · for long nights</p></div>
       <div class="rooms__body">
-        <ul class="rooms__facts" data-8b-items=":scope > li"><li><span class="m-pill">Birth pool</span></li><li><span class="m-pill">Lamps only</span></li><li><span class="m-pill">Partner’s bed</span></li></ul>
+        <ul class="rooms__facts" data-8b-items><li><span class="m-pill">Birth pool</span></li><li><span class="m-pill">Lamps only</span></li><li><span class="m-pill">Partner’s bed</span></li></ul>
         <p class="m-text-5">Lit only by lamps. A fold-out bed lets your partner sleep beside you through a long labour.</p>
       </div>
-      <figure class="rooms__photo"><img src="https://images.unsplash.com/photo-1789930153790-6ccf207aed1d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8d2FybSUyMGxhbXAlMjBiZWRyb29tJTIwZXZlbmluZ3xlbnwxfDB8fHwxNzkxNDU0MzYzfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=780&amp;q=60" width="1200" height="800" alt="A table lamp with a yellow shade glowing beside a bed" loading="lazy"></figure>
+      <figure class="rooms__photo"><img src="https://images.unsplash.com/photo-1789930153790-6ccf207aed1d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8d2FybSUyMGxhbXAlMjBiZWRyb29tJTIwZXZlbmluZ3xlbnwxfDB8fHwxNzkxNDU0MzYzfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=670&amp;q=60" width="1200" height="800" alt="A table lamp with a yellow shade glowing beside a bed" loading="lazy"></figure>
     </li>
     <li class="rooms__band rooms__band--cornflower" id="room-cornflower">
       <div class="rooms__strip"><h3 class="m-text-3 rooms__name">Cornflower</h3><p class="m-text-4">Room 5 · opens to the garden</p></div>
       <div class="rooms__body">
-        <ul class="rooms__facts" data-8b-items=":scope > li"><li><span class="m-pill-6">Birth pool</span></li><li><span class="m-pill-6">Garden doors</span></li><li><span class="m-pill-6">Own shower</span></li></ul>
+        <ul class="rooms__facts" data-8b-items><li><span class="m-pill-6">Birth pool</span></li><li><span class="m-pill-6">Garden doors</span></li><li><span class="m-pill-6">Own shower</span></li></ul>
         <p class="m-text-5">Glass doors open onto the walled garden, for walking through early labour in the fresh air.</p>
       </div>
-      <figure class="rooms__photo"><img src="https://images.unsplash.com/photo-1764422097784-0eaa2340d0e1?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Z2FyZGVuJTIwZG9vciUyMG9wZW4lMjBwbGFudHN8ZW58MXwwfHx8MTc5MTQ1NDM2NXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=780&amp;q=60" width="1200" height="800" alt="Open glass doors leading from a quiet room into a green courtyard" loading="lazy"></figure>
+      <figure class="rooms__photo"><img src="https://images.unsplash.com/photo-1764422097784-0eaa2340d0e1?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Z2FyZGVuJTIwZG9vciUyMG9wZW4lMjBwbGFudHN8ZW58MXwwfHx8MTc5MTQ1NDM2NXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=670&amp;q=60" width="1200" height="800" alt="Open glass doors leading from a quiet room into a green courtyard" loading="lazy"></figure>
     </li>
     <li class="rooms__band rooms__band--plum" id="room-plum">
       <div class="rooms__strip"><h3 class="m-text-3 rooms__name">Plum</h3><p class="m-text-4">Room 6 · the darkest room</p></div>
       <div class="rooms__body">
-        <ul class="rooms__facts" data-8b-items=":scope > li"><li><span class="m-pill">Deep bath</span></li><li><span class="m-pill">Blackout blinds</span></li><li><span class="m-pill">Red night lamp</span></li></ul>
+        <ul class="rooms__facts" data-8b-items><li><span class="m-pill">Deep bath</span></li><li><span class="m-pill">Blackout blinds</span></li><li><span class="m-pill">Red night lamp</span></li></ul>
         <p class="m-text-5">Kept dark for anyone who labours best with no light at all. Your midwife works by a small red lamp.</p>
       </div>
-      <figure class="rooms__photo"><img src="https://images.unsplash.com/photo-1540853072004-c9f9e2cdc503?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8ZGltJTIwYmVkcm9vbSUyMG5pZ2h0fGVufDF8MHx8fDE3OTE0NTQ0MjB8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=780&amp;q=60" width="1200" height="800" alt="A dark room at night with deep blue curtains and a chair" loading="lazy"></figure>
+      <figure class="rooms__photo"><img src="https://images.unsplash.com/photo-1540853072004-c9f9e2cdc503?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8ZGltJTIwYmVkcm9vbSUyMG5pZ2h0fGVufDF8MHx8fDE3OTE0NTQ0MjB8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=670&amp;q=60" width="1200" height="800" alt="A dark room at night with deep blue curtains and a chair" loading="lazy"></figure>
     </li>
   </ol>
   <div class="rooms__every m-surface-2">
@@ -970,7 +1052,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h3 class="m-text-3">In every room</h3>
       <a class="m-btn-2" href="#visit"><span class="m-btn__label">Choose yours at a tour</span></a>
     </div>
-    <ul class="rooms__list m-text" data-8b-items=":scope > li">
+    <ul class="rooms__list m-text" data-8b-items>
       <li>A door that closes, and only your people inside</li>
       <li>Warm water, massage, TENS, and gas and air</li>
       <li>A midwife you have met, and a second one for the birth</li>
@@ -982,31 +1064,31 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- team: a tile with twelve midwives in three teams of four, scattered pills that settle into rows, and a portrait with a quote (animation: scene:team) -->
 <section id="team" class="team" data-8b-section="team" aria-labelledby="team-title">
   <div class="team__copy m-surface-3">
-    <h2 id="team-title" class="m-text-3" data-8b-motion="rise" data-8b-enter="90%">Twelve midwives. You get four of them.</h2>
+    <h2 id="team-title" class="m-text-3" data-8b-motion="rise" data-8b-box="team-m3@section" data-8b-enter="90%">Twelve midwives. You get four of them.</h2>
     <p class="m-text">Linnea’s midwives work in three small teams. At booking you are given one, and those four do every visit, answer the labour line and come to your birth. One of them is always on call for you.</p>
     <a class="m-btn-2" href="#visit"><span class="m-btn__label">Meet them at a tour</span></a>
   </div>
-  <div class="team__field m-surface" aria-label="The three teams">
-    <ul class="team__row" data-8b-items=":scope > li">
-      <li><span class="m-pill-2 team__pill team__pill--team">Team Rowan</span></li>
-      <li><span class="m-pill team__pill">Ama</span></li>
-      <li><span class="m-pill team__pill">Isla</span></li>
-      <li><span class="m-pill team__pill">Morven</span></li>
-      <li><span class="m-pill team__pill">Priya</span></li>
+  <div class="team__field m-surface" aria-label="The three teams" data-8b-box="team-field@section">
+    <ul class="team__row" data-8b-items data-8b-fixed="5">
+      <li><span class="m-pill-2 team__pill team__pill--team" data-8b-box="team-pill">Team Rowan</span></li>
+      <li><span class="m-pill team__pill" data-8b-box="team-pill">Ama</span></li>
+      <li><span class="m-pill team__pill" data-8b-box="team-pill">Isla</span></li>
+      <li><span class="m-pill team__pill" data-8b-box="team-pill">Morven</span></li>
+      <li><span class="m-pill team__pill" data-8b-box="team-pill">Priya</span></li>
     </ul>
-    <ul class="team__row" data-8b-items=":scope > li">
-      <li><span class="m-pill-3 team__pill team__pill--team">Team Alder</span></li>
-      <li><span class="m-pill team__pill">Rafael</span></li>
-      <li><span class="m-pill team__pill">Kirsty</span></li>
-      <li><span class="m-pill team__pill">Joanna</span></li>
-      <li><span class="m-pill team__pill">Leah</span></li>
+    <ul class="team__row" data-8b-items data-8b-fixed="5">
+      <li><span class="m-pill-3 team__pill team__pill--team" data-8b-box="team-pill">Team Alder</span></li>
+      <li><span class="m-pill team__pill" data-8b-box="team-pill">Rafael</span></li>
+      <li><span class="m-pill team__pill" data-8b-box="team-pill">Kirsty</span></li>
+      <li><span class="m-pill team__pill" data-8b-box="team-pill">Joanna</span></li>
+      <li><span class="m-pill team__pill" data-8b-box="team-pill">Leah</span></li>
     </ul>
-    <ul class="team__row" data-8b-items=":scope > li">
-      <li><span class="m-pill-7 team__pill team__pill--team">Team Hazel</span></li>
-      <li><span class="m-pill team__pill">Sinead</span></li>
-      <li><span class="m-pill team__pill">Ewa</span></li>
-      <li><span class="m-pill team__pill">Catriona</span></li>
-      <li><span class="m-pill team__pill">Thandi</span></li>
+    <ul class="team__row" data-8b-items data-8b-fixed="5">
+      <li><span class="m-pill-7 team__pill team__pill--team" data-8b-box="team-pill">Team Hazel</span></li>
+      <li><span class="m-pill team__pill" data-8b-box="team-pill">Sinead</span></li>
+      <li><span class="m-pill team__pill" data-8b-box="team-pill">Ewa</span></li>
+      <li><span class="m-pill team__pill" data-8b-box="team-pill">Catriona</span></li>
+      <li><span class="m-pill team__pill" data-8b-box="team-pill">Thandi</span></li>
     </ul>
     <p class="m-text-4 team__caption">Your team is chosen by the area you live in, so the midwife who visits you at home lives nearby too.</p>
   </div>
@@ -1026,7 +1108,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <p class="m-text" data-8b-motion="rise" data-8b-enter="90%">From the first phone call to the day labour starts, the same four midwives look after you: at home, or here with the kettle on.</p>
     <a class="m-btn" href="#visit"><span class="m-btn__label">Refer yourself</span></a>
   </div>
-  <ol class="pregnancy__list m-surface-2" data-8b-items=":scope > li">
+  <ol class="pregnancy__list m-surface-2" data-8b-items>
     <li class="pregnancy__row" data-8b-motion="rise" data-8b-enter="90%"><p class="m-pill-4" data-8b-motion="pop" data-8b-enter="90%">From 8 weeks</p><h3 class="m-text-5">Call us, or fill in the form</h3><p class="m-text">No doctor’s letter needed. We ask about your health and any earlier births, and tell you which team will be yours.</p></li>
     <li class="pregnancy__row" data-8b-motion="rise" data-8b-enter="90%"><p class="m-pill-4" data-8b-motion="pop" data-8b-enter="90%">10 weeks</p><h3 class="m-text-5">Booking visit, at home</h3><p class="m-text">Two unhurried hours with one of your four midwives, on your own sofa.</p></li>
     <li class="pregnancy__row" data-8b-motion="rise" data-8b-enter="90%"><p class="m-pill-4" data-8b-motion="pop" data-8b-enter="90%">16 to 31 weeks</p><h3 class="m-text-5">Four checks at the house</h3><p class="m-text">Blood pressure, growth, your baby’s heartbeat and whatever is on your mind, in the front lounge rather than a clinic.</p></li>
@@ -1062,23 +1144,23 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h2 id="rhythm-title" class="m-text-3">On the day, one rhythm</h2>
       <p class="m-text">Labour moves in phases. This is what happens in each one, where you are, and who is beside you.</p>
     </div>
-    <ol data-8b-items=":scope > li">
-      <li class="rhythm__phase"><p class="m-text-4">Phase 1 of 5</p><h3 class="m-text-3">Early labour</h3><p class="m-text">Stay at home while it feels right. Call the labour line: your midwife listens to a few contractions with you and helps you judge when to come in.</p><p class="m-pill-5">At home, on the phone</p></li>
-      <li class="rhythm__phase"><p class="m-text-4">Phase 2 of 5</p><h3 class="m-text-3">Active labour</h3><p class="m-text">Your room is warm and the pool is filling as you arrive. From now on your midwife stays in the room, quietly checking on you and your baby.</p><p class="m-pill-5">Your room, the pool filled</p></li>
-      <li class="rhythm__phase"><p class="m-text-4">Phase 3 of 5</p><h3 class="m-text-3">Transition</h3><p class="m-text">The hardest stretch, and usually the shortest. Expect doubts, and expect your midwife to tell you that you are nearly there, because you are.</p><p class="m-pill-5">Low light, steady voices</p></li>
-      <li class="rhythm__phase"><p class="m-text-4">Phase 4 of 5</p><h3 class="m-text-3">Birth</h3><p class="m-text">In the water, on the stool, kneeling at the bed: wherever your body chooses. A second midwife joins quietly for the birth.</p><p class="m-pill-5">Your position, your pace</p></li>
-      <li class="rhythm__phase"><p class="m-text-4">Phase 5 of 5</p><h3 class="m-text-3">The first hour</h3><p class="m-text">Skin to skin, and nobody rushes. Your baby finds a first feed, the cord is cut when it is ready, and someone brings tea and toast.</p><p class="m-pill-5">Skin to skin, tea and toast</p></li>
+    <ol data-8b-items data-8b-fixed="5">
+      <li class="rhythm__phase"><span class="mark rhythm-mark" data-8b-motion="mark" data-8b-enter="84% toggle" aria-hidden="true" hidden></span><p class="m-text-4">Phase 1 of 5</p><h3 class="m-text-3">Early labour</h3><p class="m-text">Stay at home while it feels right. Call the labour line: your midwife listens to a few contractions with you and helps you judge when to come in.</p><p class="m-pill-5">At home, on the phone</p></li>
+      <li class="rhythm__phase"><span class="mark rhythm-mark" data-8b-motion="mark" data-8b-enter="84% toggle" aria-hidden="true" hidden></span><p class="m-text-4">Phase 2 of 5</p><h3 class="m-text-3">Active labour</h3><p class="m-text">Your room is warm and the pool is filling as you arrive. From now on your midwife stays in the room, quietly checking on you and your baby.</p><p class="m-pill-5">Your room, the pool filled</p></li>
+      <li class="rhythm__phase"><span class="mark rhythm-mark" data-8b-motion="mark" data-8b-enter="84% toggle" aria-hidden="true" hidden></span><p class="m-text-4">Phase 3 of 5</p><h3 class="m-text-3">Transition</h3><p class="m-text">The hardest stretch, and usually the shortest. Expect doubts, and expect your midwife to tell you that you are nearly there, because you are.</p><p class="m-pill-5">Low light, steady voices</p></li>
+      <li class="rhythm__phase"><span class="mark rhythm-mark" data-8b-motion="mark" data-8b-enter="84% toggle" aria-hidden="true" hidden></span><p class="m-text-4">Phase 4 of 5</p><h3 class="m-text-3">Birth</h3><p class="m-text">In the water, on the stool, kneeling at the bed: wherever your body chooses. A second midwife joins quietly for the birth.</p><p class="m-pill-5">Your position, your pace</p></li>
+      <li class="rhythm__phase"><span class="mark rhythm-mark" data-8b-motion="mark" data-8b-enter="84% toggle" aria-hidden="true" hidden></span><p class="m-text-4">Phase 5 of 5</p><h3 class="m-text-3">The first hour</h3><p class="m-text">Skin to skin, and nobody rushes. Your baby finds a first feed, the cord is cut when it is ready, and someone brings tea and toast.</p><p class="m-pill-5">Skin to skin, tea and toast</p></li>
     </ol>
   </div>
 </section>
 
 <!-- after: a pinned photo beside a letter of three panels about the first six weeks at home (animation: scene:after) -->
 <section id="after" class="after" data-8b-section="after" aria-labelledby="after-title">
-  <figure class="after__photo"><img src="https://images.unsplash.com/photo-1773243086594-43577199874f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8ZmF0aGVyJTIwaG9sZGluZyUyMG5ld2Jvcm58ZW58MXwwfHx8MTc5MTQ1NDQxNHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1300&amp;q=60" width="1200" height="800" alt="A father holding his sleeping newborn up against the window light" loading="lazy"></figure>
+  <figure class="after__photo"><img src="https://images.unsplash.com/photo-1773243086594-43577199874f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8ZmF0aGVyJTIwaG9sZGluZyUyMG5ld2Jvcm58ZW58MXwwfHx8MTc5MTQ1NDQxNHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1070&amp;q=60" width="1200" height="800" alt="A father holding his sleeping newborn up against the window light" loading="lazy"></figure>
   <div class="after__letter">
     <div class="after__head m-surface">
       <h2 id="after-title" class="m-text-3">The first six weeks, at home</h2>
-      <ul class="after__days" data-8b-items=":scope > li">
+      <ul class="after__days" data-8b-items>
         <li class="m-pill-5">Day 1</li><li class="m-pill-5">Day 3</li><li class="m-pill-5">Day 5</li><li class="m-pill-5">Day 10</li><li class="m-pill-5">Feeding café, Thursdays</li><li class="m-pill-5">Week 6 goodbye</li>
       </ul>
     </div>
@@ -1094,10 +1176,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="house-title" class="m-text-3" data-8b-motion="rise" data-8b-enter="90%">A house, not a ward</h2>
     <p class="m-text" data-8b-motion="rise" data-8b-enter="90%">A stone house on the Water of Leith, with a family kitchen where partners can cook, a walled garden, and a room where older brothers and sisters can wait with their own toys.</p>
   </div>
-  <figure class="house__photo house__photo--door" data-8b-motion="veil" data-8b-enter="90%"><img src="https://images.unsplash.com/photo-1758284423080-6f8a3a015543?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8Z2FyZGVuJTIwZG9vciUyMG9wZW4lMjBwbGFudHN8ZW58MXwwfHx8MTc5MTQ1NDM2NXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1100&amp;q=60" width="1200" height="800" alt="A white front door in a stone wall framed by green leaves and red flowers" loading="lazy"><figcaption class="m-pill-5">The front door, Example Walk</figcaption></figure>
-  <figure class="house__photo house__photo--kitchen" data-8b-motion="veil" data-8b-enter="90%"><img src="https://images.unsplash.com/photo-1787755144917-cbcf31e44f26?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8Y29zeSUyMGtpdGNoZW4lMjB0YWJsZSUyMG1vcm5pbmd8ZW58MXwwfHx8MTc5MTQ1NTA0OXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=740&amp;q=60" width="1200" height="800" alt="A wooden table in a calm kitchen with a glass door to the garden" loading="lazy"><figcaption class="m-pill-5">The family kitchen</figcaption></figure>
-  <figure class="house__photo house__photo--garden" data-8b-motion="veil" data-8b-enter="90%"><img src="https://images.unsplash.com/photo-1721400413054-b1477bf2ba1c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Z2FyZGVuJTIwYmVuY2glMjBmbG93ZXJzfGVufDF8MHx8fDE3OTE0NTUwNTB8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=740&amp;q=60" width="1200" height="800" alt="A gravel path between flowering beds in a walled garden" loading="lazy"><figcaption class="m-pill-5">The walled garden</figcaption></figure>
-  <ul class="house__facts m-surface-3" data-8b-items=":scope > li">
+  <figure class="house__photo house__photo--door" data-8b-motion="veil" data-8b-enter="90%"><img src="https://images.unsplash.com/photo-1758284423080-6f8a3a015543?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8Z2FyZGVuJTIwZG9vciUyMG9wZW4lMjBwbGFudHN8ZW58MXwwfHx8MTc5MTQ1NDM2NXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=960&amp;q=60" width="1200" height="800" alt="A white front door in a stone wall framed by green leaves and red flowers" loading="lazy"><figcaption class="m-pill-5">The front door, Example Walk</figcaption></figure>
+  <figure class="house__photo house__photo--kitchen" data-8b-motion="veil" data-8b-enter="90%"><img src="https://images.unsplash.com/photo-1787755144917-cbcf31e44f26?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8Y29zeSUyMGtpdGNoZW4lMjB0YWJsZSUyMG1vcm5pbmd8ZW58MXwwfHx8MTc5MTQ1NTA0OXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=650&amp;q=60" width="1200" height="800" alt="A wooden table in a calm kitchen with a glass door to the garden" loading="lazy"><figcaption class="m-pill-5">The family kitchen</figcaption></figure>
+  <figure class="house__photo house__photo--garden" data-8b-motion="veil" data-8b-enter="90%"><img src="https://images.unsplash.com/photo-1721400413054-b1477bf2ba1c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Z2FyZGVuJTIwYmVuY2glMjBmbG93ZXJzfGVufDF8MHx8fDE3OTE0NTUwNTB8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=650&amp;q=60" width="1200" height="800" alt="A gravel path between flowering beds in a walled garden" loading="lazy"><figcaption class="m-pill-5">The walled garden</figcaption></figure>
+  <ul class="house__facts m-surface-3" data-8b-items>
     <li class="m-pill-6" data-8b-motion="pop" data-8b-enter="90%">Family kitchen</li>
     <li class="m-pill-6" data-8b-motion="pop" data-8b-enter="90%">Walled garden</li>
     <li class="m-pill-6" data-8b-motion="pop" data-8b-enter="90%">Siblings’ room</li>
@@ -1108,19 +1190,19 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 
 <!-- classes: a held horizontal track of five class photos that come into focus as they reach the middle (animation: scene:classes) -->
 <section id="classes" class="classes" data-8b-section="classes" aria-labelledby="classes-title">
-  <div class="classes__stage">
+  <div class="classes-stage-room"><div class="classes__stage">
     <div class="classes__head m-surface">
       <h2 id="classes-title" class="m-text-3">Classes and groups</h2>
       <p class="m-text">Free for families booked with us, apart from baby massage. Partners are always welcome.</p>
     </div>
-    <ul class="classes__track" data-8b-items=":scope > .classes__tile">
+    <ul class="classes__track" data-8b-items data-8b-fixed="5" data-8b-box="classes-track@section">
       <li class="classes__tile"><img class="classes__blur" src="https://images.unsplash.com/photo-1733875313868-a2745ae74629?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8cHJlbmF0YWwlMjB5b2dhfGVufDF8MHx8fDE3OTE0NTQ0MTF8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1290&amp;q=60" width="1200" height="800" alt="" aria-hidden="true" loading="lazy"><img class="classes__sharp" src="https://images.unsplash.com/photo-1733875313868-a2745ae74629?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8cHJlbmF0YWwlMjB5b2dhfGVufDF8MHx8fDE3OTE0NTQ0MTF8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1290&amp;q=60" width="1200" height="800" alt="A pregnant woman sitting cross-legged on the grass with tiny shoes in her lap" loading="lazy"><span class="classes__veil"></span><div class="classes__card m-surface-2"><h3 class="m-text-5">Active birth yoga</h3><p class="classes__meta m-text-4"><span>Mondays, 6.30pm, from 20 weeks</span><span>Free</span></p></div></li>
       <li class="classes__tile"><img class="classes__blur" src="https://images.unsplash.com/photo-1692851142527-e0730228f11f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTZ8fGNvdXBsZSUyMHByZWduYW5jeSUyMGNsYXNzfGVufDF8MHx8fDE3OTE0NTQ0MTV8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1290&amp;q=60" width="1200" height="800" alt="" aria-hidden="true" loading="lazy"><img class="classes__sharp" src="https://images.unsplash.com/photo-1692851142527-e0730228f11f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTZ8fGNvdXBsZSUyMHByZWduYW5jeSUyMGNsYXNzfGVufDF8MHx8fDE3OTE0NTQ0MTV8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1290&amp;q=60" width="1200" height="800" alt="A couple sitting together on a blanket, his hands on her bump" loading="lazy"><span class="classes__veil"></span><div class="classes__card m-surface-2"><h3 class="m-text-5">Partners’ evening</h3><p class="classes__meta m-text-4"><span>First Wednesday of the month, 7pm</span><span>Free</span></p></div></li>
       <li class="classes__tile"><img class="classes__blur" src="https://images.unsplash.com/photo-1587276548285-81f6152dc428?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fHdhdGVyJTIwcmlwcGxlcyUyMGxpZ2h0fGVufDF8MHx8fDE3OTE0NTQ0MTl8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1290&amp;q=60" width="1200" height="800" alt="" aria-hidden="true" loading="lazy"><img class="classes__sharp" src="https://images.unsplash.com/photo-1587276548285-81f6152dc428?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fHdhdGVyJTIwcmlwcGxlcyUyMGxpZ2h0fGVufDF8MHx8fDE3OTE0NTQ0MTl8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1290&amp;q=60" width="1200" height="800" alt="Light rippling across clear blue water" loading="lazy"><span class="classes__veil"></span><div class="classes__card m-surface-2"><h3 class="m-text-5">Pool evening</h3><p class="classes__meta m-text-4"><span>Fridays, 7pm, try the pool first</span><span>Free, by booking</span></p></div></li>
       <li class="classes__tile"><img class="classes__blur" src="https://images.unsplash.com/photo-1729648348319-66f6a45564c8?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fGJyZWFzdGZlZWRpbmclMjBtb3RoZXJ8ZW58MXwwfHx8MTc5MTQ1NDQxMnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1290&amp;q=60" width="1200" height="800" alt="" aria-hidden="true" loading="lazy"><img class="classes__sharp" src="https://images.unsplash.com/photo-1729648348319-66f6a45564c8?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fGJyZWFzdGZlZWRpbmclMjBtb3RoZXJ8ZW58MXwwfHx8MTc5MTQ1NDQxMnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1290&amp;q=60" width="1200" height="800" alt="A mother smiling down at her baby as it feeds, outdoors in the sun" loading="lazy"><span class="classes__veil"></span><div class="classes__card m-surface-2"><h3 class="m-text-5">Feeding café</h3><p class="classes__meta m-text-4"><span>Thursdays, 10am, drop in</span><span>Free, cake included</span></p></div></li>
       <li class="classes__tile"><img class="classes__blur" src="https://images.unsplash.com/photo-1664918761103-c67ef48310f4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTV8fGJhYnklMjBtYXNzYWdlfGVufDF8MHx8fDE3OTE0NTQ0MTN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1290&amp;q=60" width="1200" height="800" alt="" aria-hidden="true" loading="lazy"><img class="classes__sharp" src="https://images.unsplash.com/photo-1664918761103-c67ef48310f4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTV8fGJhYnklMjBtYXNzYWdlfGVufDF8MHx8fDE3OTE0NTQ0MTN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1290&amp;q=60" width="1200" height="800" alt="A baby’s feet held gently in an adult’s hands" loading="lazy"><span class="classes__veil"></span><div class="classes__card m-surface-2"><h3 class="m-text-5">Baby massage</h3><p class="classes__meta m-text-4"><span>Four Tuesday mornings</span><span>£25 for the course</span></p></div></li>
     </ul>
-  </div>
+  </div><div class="classes-stage-room-space" aria-hidden="true" hidden></div></div>
 </section>
 
 <!-- stories: three family stories on tiles that stack like pages, each shrinking under the next (animation: scene:stories) -->
@@ -1129,7 +1211,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="stories-title" class="m-text-3" data-8b-motion="rise" data-8b-enter="90%">Families who began here</h2>
     <p class="m-text">Shared with their permission, in their own words.</p>
   </div>
-  <div class="stories__list" data-8b-items=":scope > .stories__card" data-8b-fixed="3">
+  <div class="stories__list" data-8b-items data-8b-fixed="3">
     <article class="stories__card" style="--stories-i:0">
       <div class="stories__in m-surface-2">
         <figure class="stories__photo"><img src="https://images.unsplash.com/photo-1765700985450-8b65072c761a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8ZmFtaWx5JTIwbmV3Ym9ybiUyMGhvbWV8ZW58MXwwfHx8MTc5MTQ1NDQxOHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=830&amp;q=60" width="1200" height="800" alt="Two parents by a window holding their newborn son" loading="lazy"></figure>
@@ -1160,7 +1242,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="faq-title" class="m-text-3" data-8b-motion="rise" data-8b-enter="90%">Questions we hear at every tour</h2>
     <p class="m-text">Ask yours on a tour, or call us on 0131 000 0000 during office hours.</p>
   </div>
-  <div class="faq__list m-surface" data-8b-items=":scope > details">
+  <div class="faq__list m-surface" data-8b-items>
     <details><summary>Who can give birth at Linnea?</summary><p class="m-text">Anyone expecting one baby, head down, between 37 and 42 weeks, with a straightforward pregnancy. If something changes, we plan the next steps together and you keep your team.</p></details>
     <details><summary>Does it cost anything?</summary><p class="m-text">No. Care at Linnea is free for families in north Edinburgh, funded like any other maternity service. Only baby massage has a fee.</p></details>
     <details><summary>What pain relief can I have?</summary><p class="m-text">Warm water, massage, movement, TENS, and gas and air. If you want an epidural, we take you across to the obstetric unit, and your midwife comes with you.</p></details>
@@ -1229,111 +1311,81 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </footer>
 
-<script data-8b-part="section-script:nav">
+<script data-8b-part="8b">
 (() => {
-  const nav = document.getElementById('nav');
-  const root = document.documentElement;
-  const measure = () => {
-    const value = Math.round(nav.offsetHeight) + 'px';
-    if (root.style.getPropertyValue('--nav-h') !== value) root.style.setProperty('--nav-h', value);
-  };
-  measure();
-  addEventListener('resize', measure);
-  let lastY = scrollY;
-  addEventListener('scroll', () => {
-    const y = scrollY;
-    nav.classList.toggle('is-scrolled', y > 40);
-    if (y > lastY + 2 && y > innerHeight * .4) nav.classList.add('is-hidden');
-    else if (y < lastY - 2) nav.classList.remove('is-hidden');
-    lastY = y;
-  }, { passive: true });
-  nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
-  const menu = document.getElementById('menu');
-  const open = nav.querySelector('.nav__menu');
-  const close = menu.querySelector('.menu__close');
-  const setOpen = state => {
-    menu.hidden = !state;
-    open.setAttribute('aria-expanded', String(state));
-    if (state) { window.motionKit?.wheel?.stop(); close.focus(); } else { window.motionKit?.wheel?.start(); open.focus(); }
-  };
-  open.addEventListener('click', () => setOpen(true));
-  close.addEventListener('click', () => setOpen(false));
-  menu.addEventListener('keydown', event => { if (event.key === 'Escape') setOpen(false); });
-  menu.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => { menu.hidden = true; open.setAttribute('aria-expanded', 'false'); window.motionKit?.wheel?.start(); }));
-})();
-</script>
-<script data-8b-part="section-script:opening">
-(() => {
-  const loops = document.querySelectorAll('#opening [data-loop]');
-  if (!('IntersectionObserver' in window)) return;
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('is-paused', !entry.isIntersecting)));
-  loops.forEach(loop => observer.observe(loop));
-})();
-</script>
-<script data-8b-part="section-script:visit">
-(() => {
-  const form = document.querySelector('#visit .visit__form');
-  const status = form.querySelector('.visit__status');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    status.hidden = false;
-    form.querySelector('button[type="submit"]').disabled = true;
-  });
-})();
-</script>
-<script data-8b-part="motion-kit">
-(() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
-document.fonts?.ready.then(remeasure);
+document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1347,192 +1399,138 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
-return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
+});
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
 const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
-});
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-8b-off', !entry.isIntersecting)));
-const watched = new WeakSet();
-const scan = () => document.getAnimations().forEach(animation => {
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+const split = element => {
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+let index = 0;
+for (const node of texts) {
+const fragment = document.createDocumentFragment();
+for (const piece of node.data.split(/(\s+)/)) {
+if (!piece) continue;
+if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+const word = span('w');
+if (mode === 'chars') {
+word.setAttribute('aria-hidden', 'true');
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
+fragment.append(word);
+}
+node.replaceWith(fragment);
+}
+if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+if (mode === 'lines') {
+const lines = [];
+let top = null;
+for (const child of [...element.childNodes]) {
+const probe = child.nodeType === 1 ? child : null;
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
+if (!lines.length) lines.push([]);
+lines.at(-1).push(child);
+}
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
+index = lines.length;
+widths.set(element, element.clientWidth);
+}
+element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
+};
+const pending = [];
+let busy = false;
+const drain = () => {
+if (busy) return;
+const element = pending.shift();
+if (!element) return;
+busy = true;
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
+};
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
+const watch = new IntersectionObserver(entries => {
+entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
+loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
+});
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-watched.add(element);
-watch.observe(element);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
-})();
-(() => {
-const kit = window.motionKit;
-kit.track = () => {};
-if (!kit.live) return;
-const named = { top: 0, center: 0.5, bottom: 1 };
-const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
-kit.track = (element, start, end, fn) => {
-const [s0, v0] = point(start), [s1, v1] = point(end);
-let queued = false;
-const run = () => {
-queued = false;
-const box = element.getBoundingClientRect(), vh = innerHeight;
-const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
-fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
 };
-addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
-kit.measure(run);
-};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:opening">
-motionKit.scene("opening", () => {
-  const section = document.getElementById('opening'), field = section.querySelector('.opening__field'), inner = field.querySelector('.opening__in');
-  const narrow = matchMedia('(max-width: 960px)');
-  motionKit.measure(() => {
-    const width = section.clientWidth;
-    let left = width * .16, right = left;
-    if (!narrow.matches) {
-      const box = field.getBoundingClientRect();
-      left = box.left - section.getBoundingClientRect().left;
-      right = width - left - box.width;
-    }
-    motionKit.set(section, { '--opening-left': left + 'px', '--opening-right': right + 'px', '--opening-radius': (parseFloat(getComputedStyle(inner).borderTopLeftRadius) || 20) + 'px' });
-  });
-});
-</script>
-<script data-8b-part="scene-script:rooms">
-motionKit.scene("rooms", () => {
-  const section = document.getElementById('rooms');
-  const bands = [...section.querySelectorAll('.rooms__bands > .rooms__band')];
-  const tail = section.querySelector('.rooms__every');
-  const photos = bands.map(band => band.querySelector('.rooms__photo img'));
-  const stripe = bands[0].querySelector('.rooms__strip');
-  const nav = document.getElementById('nav');
-  let tops = [], heights = [], strip = 56, gap = 12, anchor = 80, radius = 20;
-  motionKit.measure(() => {
-    bands.forEach(band => { band.style.transform = ''; });
-    const boxes = bands.map(band => band.getBoundingClientRect());
-    tops = boxes.map(box => box.top + scrollY);
-    heights = boxes.map(box => Math.round(box.height));
-    strip = stripe.offsetHeight;
-    gap = bands.length > 1 ? tops[1] - tops[0] - heights[0] : 0;
-    anchor = (nav ? nav.offsetHeight : 0) + gap;
-    radius = parseFloat(getComputedStyle(bands[0]).borderTopLeftRadius) || 0;
-  });
-  motionKit.track(section, 'top bottom', 'bottom top', () => {
-    const y = scrollY;
-    let shift = 0;
-    bands.forEach((band, index) => {
-      let open = 1;
-      if (index > 0) {
-        const span = heights[index - 1] + gap;
-        open = Math.min(1, Math.max(0, (anchor + span - (tops[index] - y)) / span));
-      }
-      const visible = strip + open * (heights[index] - strip);
-      band.style.transform = shift ? `translate3d(0, ${shift.toFixed(1)}px, 0)` : '';
-      band.style.clipPath = open < 1 ? `inset(0px 0px ${(heights[index] - visible).toFixed(1)}px 0px round ${radius}px)` : '';
-      if (photos[index]) photos[index].style.transform = open < 1 ? `scale(${(1.16 - .16 * open).toFixed(3)})` : '';
-      shift += visible - heights[index];
-    });
-    if (tail) tail.style.transform = shift ? `translate3d(0, ${shift.toFixed(1)}px, 0)` : '';
-  });
-});
-</script>
-<script data-8b-part="scene-script:team">
-motionKit.scene("team", () => {
-  const field = document.querySelector('#team .team__field');
-  const pills = [...field.querySelectorAll('.team__pill')];
-  let seed = 7;
-  const random = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-  const columns = 4, rows = Math.ceil(pills.length / columns);
-  const cells = pills.map((pill, index) => index).sort(() => random() - .5);
-  const scatter = pills.map((pill, index) => {
-    const cell = cells[index];
-    return [((cell % columns) + .15 + random() * .7) / columns, (Math.floor(cell / columns) + .15 + random() * .7) / rows, random()];
-  });
-  const clamp = (value, most) => Math.min(Math.max(0, most), Math.max(0, value));
-  pills.forEach((pill, index) => motionKit.set(pill, { '--team-at': (index % 5) * .05, '--team-turn': (scatter[index][2] - .5) * 56 + 'deg' }));
-  motionKit.measure(() => pills.forEach((pill, index) => {
-    let x = 0, y = 0;
-    for (let node = pill; node && node !== field; node = node.offsetParent) { x += node.offsetLeft; y += node.offsetTop; }
-    const width = pill.offsetWidth, height = pill.offsetHeight, [a, b] = scatter[index];
-    motionKit.set(pill, {
-      '--team-x': clamp(a * field.clientWidth - width / 2, field.clientWidth - width) - x + 'px',
-      '--team-y': clamp(b * field.clientHeight - height / 2, field.clientHeight - height) - y + 'px'
-    });
-  }));
-});
-</script>
-<script data-8b-part="scene-script:rhythm">
-motionKit.scene("rhythm", () => {
-  const section = document.getElementById('rhythm');
-  const phases = [...section.querySelector('.rhythm__phases ol').querySelectorAll(':scope > .rhythm__phase')];
-  const labels = [...section.querySelectorAll('.rhythm__label')];
-  const narrow = matchMedia('(max-width: 760px)');
-  let current = -1;
-  motionKit.track(section, 'top bottom', 'bottom top', () => {
-    const line = innerHeight * (narrow.matches ? .84 : .62);
-    let index = 0;
-    phases.forEach((phase, k) => { if (phase.getBoundingClientRect().top <= line) index = k; });
-    if (index === current) return;
-    current = index;
-    phases.forEach((phase, k) => phase.classList.toggle('is-active', k === index));
-    labels.forEach((label, k) => label.classList.toggle('is-active', k === index));
-  });
-});
-</script>
-<script data-8b-part="scene-script:classes">
-motionKit.scene("classes", () => {
-  const section = document.getElementById('classes'), stage = section.querySelector('.classes__stage'), track = stage.querySelector('.classes__track');
-  const room = document.createElement('div'), space = document.createElement('div');
-  room.className = "classes-stage-room"; space.className = "classes-stage-room-space"; space.setAttribute('aria-hidden', 'true');
-  stage.before(room); room.append(stage, space);
-  const tiles = [...track.querySelectorAll(':scope > .classes__tile')];
-  const blurs = tiles.map(tile => tile.querySelector('.classes__blur')), veils = tiles.map(tile => tile.querySelector('.classes__veil'));
-  let travel = 0;
-  motionKit.measure(() => {
-    travel = Math.max(0, track.scrollWidth - stage.clientWidth);
-    motionKit.set(section, { '--classes-travel': travel + 'px' });
-  });
-  motionKit.track(room, 'top top', 'bottom bottom', progress => {
-    const middle = innerWidth / 2, left = motionKit.box(track).x - progress * travel;
-    tiles.forEach((tile, index) => {
-      const distance = Math.min(1, Math.max(0, (Math.abs(left + tile.offsetLeft + tile.offsetWidth / 2 - middle) - tile.offsetWidth * .08) / (tile.offsetWidth * .9)));
-      motionKit.set(blurs[index], { opacity: distance.toFixed(3) });
-      motionKit.set(veils[index], { opacity: (distance * .55).toFixed(3) });
-    });
-  });
-});
 </script>
 <!-- demo only: link to the template's page on 8b.com -->
 <div style="position:fixed;right:16px;bottom:16px;z-index:2147483647"><a class="m-btn" href="https://8b.com/templates/linnea-house/" target="_blank" rel="noopener"><span class="m-btn__label">Free 8B template. Get it →</span></a></div>
