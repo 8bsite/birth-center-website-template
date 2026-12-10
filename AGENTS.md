@@ -14,16 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__menu` `.menu__close`
-  - `section-script:opening`: `data-loop`
-  - `section-script:visit`: `.visit__form` `.visit__status`
-  - `scene-script:opening`: `.opening__field` `.opening__in`
-  - `scene-script:rooms`: `.rooms__bands` `.rooms__band` `.rooms__every` `.rooms__photo` `.rooms__strip`
-  - `scene-script:team`: `.team__field` `.team__pill`
-  - `scene-script:rhythm`: `.rhythm__phases` `.rhythm__phase` `.rhythm__label`
-  - `scene-script:classes`: `.classes__stage` `.classes__track` `.classes__tile` `.classes__blur` `.classes__veil`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Linnea` is 6.
 - The logo mark, the two dials (the visits dial in the opening and the phase dial in the rhythm section) and the room band colours are CSS and SVG: recolour them through the CSS variables, not with images. The dial arcs use a registered custom property that scroll-driven animation fills.
 - The brand word "Linnea" in the closing tile carries style="--len:6", the number of characters; update it to your name's length so the word sizes to the tile.
@@ -40,7 +31,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Refer yourself button in the pregnancy section: now #visit; owner's target: your self-referral form or phone line, if it is separate from the tour form.
 - Six room links under the opening statement: now anchors #room-milk, #room-blush, #room-coral, #room-ember, #room-cornflower, #room-plum in the rooms section; owner's target: keep them, or rename them with the room ids when you rename the rooms.
 - Phone links in the menu, the tour section and the footer: now tel: links to two placeholder numbers (labour line and weekday office); owner's target: your real labour line and office numbers, in the tel: target and the visible text.
-- The form in `#visit` (fields `name`, `email`, `due`, `tour`, `message`) sends nothing; `section-script:visit` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#visit` (fields `name`, `email`, `due`, `tour`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Linnea Birth House (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (24, Unsplash: opening 4, visit 1, rooms 6, team 1, rhythm 1, after 1, house 3, classes 5, stories 3): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.
