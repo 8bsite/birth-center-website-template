@@ -1,0 +1,29 @@
+/* section:nav: from the HTML version's <style data-8b-part="section:nav"> block */
+@layer template.sections {
+#nav { position: fixed; z-index: 50; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 28px; padding: 14px calc(var(--space-1) + 18px); transition: transform .5s cubic-bezier(.6, 0, .2, 1); }
+#nav::before { content: ""; position: absolute; inset: var(--space-1) var(--space-1) 0; border-radius: var(--radius-2); background: var(--color-2); opacity: 0; transition: opacity .35s; z-index: -1; }
+#nav.is-scrolled::before { opacity: 1; }
+#nav.is-hidden { transform: translateY(-115%); }
+#nav .nav__brand { display: inline-flex; align-items: center; gap: 10px; color: var(--color-3); text-decoration: none; font-family: var(--font-1); font-size: 30px; font-weight: 380; letter-spacing: -.03em; line-height: 1; }
+#nav .nav__mark { position: relative; width: 26px; height: 18px; }
+#nav .nav__mark i { position: absolute; top: 0; width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; }
+#nav .nav__mark i:first-child { left: 0; }
+#nav .nav__mark i:last-child { left: 8px; background: var(--color-4); border-color: var(--color-4); mix-blend-mode: normal; }
+#nav .nav__links { display: flex; gap: 26px; margin-left: auto; font-size: 15px; }
+#nav .nav__menu { display: none; }
+#nav .menu { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto 1fr auto; gap: 24px; padding: calc(var(--space-1) + 14px) calc(var(--space-1) + 18px) 32px; background: var(--color-2); color: var(--color-3); }
+#nav .menu[hidden] { display: none; }
+#nav .menu__top { display: flex; justify-content: space-between; align-items: center; }
+#nav .menu__word { font-family: var(--font-1); font-size: 30px; font-weight: 380; letter-spacing: -.03em; }
+#nav .menu__links { display: grid; align-content: center; gap: 6px; }
+#nav .menu__links a { font-family: var(--font-1); font-size: 44px; font-weight: 340; letter-spacing: -.03em; line-height: 1.15; text-decoration: none; }
+@media (max-width: 960px) {
+  #nav .nav__links, #nav .nav__cta { display: none; }
+  #nav .nav__menu { display: inline-grid; margin-left: auto; }
+}
+@media (max-width: 760px) {
+  #nav { padding: 10px calc(var(--space-1) + 12px); }
+  #nav .nav__brand { font-size: 26px; }
+  #nav .m-icon { height: 44px; }
+}
+}

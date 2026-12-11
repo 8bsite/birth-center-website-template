@@ -1,0 +1,43 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+@property --opening-m-arc-fill { syntax: '<number>'; inherits: true; initial-value: 1; }
+@layer template.scenes {
+[data-8b-live] #opening { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #opening .opening__ground, [data-8b-live] #opening .opening__ground-zoom, [data-8b-live] #opening .opening__face, [data-8b-live] #opening .opening__values, [data-8b-live] #opening .opening__swatches, [data-8b-live] #opening .opening__photo--dress, [data-8b-live] #opening .opening__statement, [data-8b-live] #opening .opening__card, [data-8b-live] #opening .opening__photo--feet, [data-8b-live] #opening .opening__swatches > a, [data-8b-live] #opening .m-arc { animation-timeline: --opening-t1; animation-fill-mode: both; }
+[data-8b-live] #opening .opening__ground { animation-name: opening-div-opening-ground-clippath; animation-range: cover 100vh cover calc(99.5% - 99vh); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+[data-8b-live] #opening .opening__ground-zoom { animation-name: opening-div-opening-ground-zoom-scale; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; transform: none; }
+[data-8b-live] #opening .opening__face, [data-8b-live] #opening .opening__values { animation-range: cover 100vh cover calc(62% - 24vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); transform: none; }
+[data-8b-live] #opening .opening__swatches, [data-8b-live] #opening .opening__photo--dress, [data-8b-live] #opening .opening__statement, [data-8b-live] #opening .opening__card, [data-8b-live] #opening .opening__photo--feet, [data-8b-live] #opening .opening__swatches > a { animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+[data-8b-live] #opening .opening__swatches { animation-name: opening-nav-opening-swatches-translate; animation-range: cover calc(8% + 84vh) cover calc(80% - 60vh); transform: none; }
+[data-8b-live] #opening .opening__photo--dress { animation-name: opening-figure-opening-photo-translate; animation-range: cover calc(10% + 80vh) cover calc(80% - 60vh); transform: none; }
+[data-8b-live] #opening .opening__statement { animation-name: opening-div-opening-statement-translate; animation-range: cover calc(12% + 76vh) cover calc(80% - 60vh); transform: none; }
+[data-8b-live] #opening .opening__card { animation-name: opening-div-opening-card-translate; animation-range: cover calc(16% + 68vh) cover calc(80% - 60vh); transform: none; }
+[data-8b-live] #opening .opening__photo--feet { animation-name: opening-figure-opening-photo-translate-2; animation-range: cover calc(20% + 60vh) cover calc(80% - 60vh); transform: none; }
+[data-8b-live] #opening .opening__swatches > a { animation-name: opening-nav-opening-swatches-a-translate; animation-range: cover calc(30% + 7% * var(--i) + 40vh - 14vh * var(--i)) cover calc(60% + 7% * var(--i) - 20vh - 14vh * var(--i)); transform: none; }
+[data-8b-live] #opening .m-arc { animation-name: opening-div-m-arc---m-arc-fill; animation-range: cover 50% cover calc(95% - 90vh); animation-timing-function: linear; --m-arc-fill: var(--opening-m-arc-fill); }
+@keyframes opening-div-opening-ground-clippath { 0% { clip-path: inset(0px var(--opening-right) 0px var(--opening-left) round var(--opening-radius)); } 78.392% { clip-path: inset(0px); } 99.998% { clip-path: inset(0px); } 100% { clip-path: none; } }
+@keyframes opening-div-opening-ground-zoom-scale { 0% { scale: 1.4; } 100% { scale: 1.12; } }
+@keyframes opening-figure-opening-tile-translate-d { 0% { translate: 0px 0px; } 100% { translate: -7.5vw 0px; } }
+@keyframes opening-figure-opening-tile-translate-m { 0% { translate: 0px 0px; } 100% { translate: -5vw 0px; } }
+@keyframes opening-figure-opening-tile-rotate-d { 0% { rotate: 0deg; } 100% { rotate: -7deg; } }
+@keyframes opening-figure-opening-tile-rotate-m { 0% { rotate: 0deg; } 100% { rotate: -4deg; } }
+@keyframes opening-figure-opening-tile-scale { 0% { scale: 1; } 100% { scale: 0.9; } }
+@keyframes opening-div-opening-tile-translate-d { 0% { translate: 0px 0px; } 100% { translate: 7.5vw 0px; } }
+@keyframes opening-div-opening-tile-translate-m { 0% { translate: 0px 0px; } 100% { translate: 5vw 0px; } }
+@keyframes opening-div-opening-tile-rotate-d { 0% { rotate: 0deg; } 100% { rotate: 7deg; } }
+@keyframes opening-div-opening-tile-rotate-m { 0% { rotate: 0deg; } 100% { rotate: 4deg; } }
+@keyframes opening-nav-opening-swatches-translate { 0% { translate: 0px 50vh; } 100% { translate: 0px 0px; } }
+@keyframes opening-figure-opening-photo-translate { 0% { translate: 0px 44vh; } 100% { translate: 0px 0px; } }
+@keyframes opening-div-opening-statement-translate { 0% { translate: 0px 34vh; } 100% { translate: 0px 0px; } }
+@keyframes opening-div-opening-card-translate { 0% { translate: 0px 62vh; } 100% { translate: 0px 0px; } }
+@keyframes opening-figure-opening-photo-translate-2 { 0% { translate: 0px 78vh; } 100% { translate: 0px 0px; } }
+@keyframes opening-nav-opening-swatches-a-translate { 0% { translate: -104% 0px; } 100% { translate: 0px 0px; } }
+@keyframes opening-div-m-arc---m-arc-fill { 0% { --opening-m-arc-fill: 0; } 0.002% { --opening-m-arc-fill: 0.000222; } 100% { --opening-m-arc-fill: 1; } }
+@media (min-width: 961px) {
+  [data-8b-live] #opening .opening__face { animation-name: opening-figure-opening-tile-translate-d, opening-figure-opening-tile-rotate-d, opening-figure-opening-tile-scale; }
+  [data-8b-live] #opening .opening__values { animation-name: opening-div-opening-tile-translate-d, opening-div-opening-tile-rotate-d, opening-figure-opening-tile-scale; }
+}
+@media (max-width: 960px) {
+  [data-8b-live] #opening .opening__face { animation-name: opening-figure-opening-tile-translate-m, opening-figure-opening-tile-rotate-m, opening-figure-opening-tile-scale; }
+  [data-8b-live] #opening .opening__values { animation-name: opening-div-opening-tile-translate-m, opening-div-opening-tile-rotate-m, opening-figure-opening-tile-scale; }
+}
+}

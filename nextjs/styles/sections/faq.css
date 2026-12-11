@@ -1,0 +1,16 @@
+/* section:faq: from the HTML version's <style data-8b-part="section:faq"> block */
+@layer template.sections {
+#faq { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-1); align-items: start; padding: var(--space-1); }
+#faq .faq__head { grid-column: 1 / 5; display: grid; gap: 22px; justify-items: start; padding: clamp(28px, 3.4vw, 52px); }
+#faq .faq__head .m-text { color: color-mix(in oklab, var(--color-1) 84%, var(--color-4)); }
+#faq .faq__list { grid-column: 5 / 13; padding: clamp(12px, 2vw, 28px) clamp(24px, 3.4vw, 52px); }
+#faq details + details { border-top: 1px solid color-mix(in oklab, var(--color-3) 16%, transparent); }
+#faq summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; cursor: pointer; list-style: none; font-family: var(--font-1); font-size: clamp(21px, 1.9vw, 28px); font-weight: 380; line-height: 1.2; letter-spacing: -.012em; }
+#faq summary::-webkit-details-marker { display: none; }
+#faq summary::after { content: ""; flex: none; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(var(--color-1), var(--color-1)) center / 12px 2px no-repeat, linear-gradient(var(--color-1), var(--color-1)) center / 2px 12px no-repeat, var(--color-4); transition: transform .35s; }
+#faq details[open] summary::after { transform: rotate(45deg); }
+#faq details .m-text { padding: 0 54px 24px 0; color: color-mix(in oklab, var(--color-3) 86%, var(--color-2)); }
+#faq summary:focus-visible { outline-offset: 4px; }
+@media (max-width: 960px) { #faq .faq__head, #faq .faq__list { grid-column: 1 / -1; } }
+@media (max-width: 760px) { #faq details .m-text { padding-right: 0; } }
+}

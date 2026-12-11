@@ -1,0 +1,21 @@
+/* section:team: from the HTML version's <style data-8b-part="section:team"> block */
+@layer template.sections {
+#team { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-1); padding: var(--space-1); }
+#team .team__copy { grid-column: 1 / 6; grid-row: 1; display: grid; align-content: space-between; gap: 28px; justify-items: start; padding: clamp(28px, 3.4vw, 52px); }
+#team .team__copy .m-text { color: color-mix(in oklab, var(--color-1) 84%, var(--color-4)); }
+#team .team__portrait { grid-column: 1 / 6; grid-row: 2; position: relative; min-height: 440px; border-radius: var(--radius-1); overflow: hidden; display: grid; align-content: end; }
+#team .team__portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+#team .team__quote { position: relative; margin: var(--space-1); padding: 20px 22px; display: grid; gap: 10px; }
+#team .team__quote .m-text-5 { font-size: clamp(20px, 1.7vw, 25px); }
+#team .team__field { grid-column: 6 / 13; grid-row: 1 / 3; display: grid; align-content: center; gap: clamp(18px, 2.4vw, 34px); padding: clamp(28px, 3.4vw, 52px); }
+#team .team__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#team .team__pill { font-size: clamp(20px, 1.95vw, 34px); }
+#team .team__caption { color: color-mix(in oklab, var(--color-3) 78%, var(--color-2)); }
+@media (max-width: 760px) {
+  #team .team__copy, #team .team__portrait, #team .team__field { grid-column: 1 / -1; grid-row: auto; }
+  #team .team__field { min-height: 480px; }
+  #team .team__row { gap: 6px; }
+  #team .team__pill { font-size: 21px; }
+  #team .team__portrait { min-height: 460px; }
+}
+}

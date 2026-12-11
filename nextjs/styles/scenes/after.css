@@ -1,0 +1,12 @@
+/* scene:after: from the HTML version's <style data-8b-part="scene:after"> block */
+@layer template.scenes {
+[data-8b-live] #after { view-timeline: --after-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #after .after__letter > div:is(:nth-of-type(2), :nth-of-type(4)), [data-8b-live] #after .m-surface-3 { animation-name: after-div-after-panel-rotatex, after-div-after-panel-translate; animation-range: cover 4vh cover 48vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+[data-8b-live] #after .after__letter > div:nth-of-type(2) { view-timeline: --after-t2 block; view-timeline-inset: 0; animation-timeline: --after-t2; animation-fill-mode: both; transform: none; }
+[data-8b-live] #after .m-surface-3 { view-timeline: --after-t3 block; view-timeline-inset: 0; animation-timeline: --after-t3; animation-fill-mode: both; transform: none; }
+[data-8b-live] #after .after__letter > div:nth-of-type(4) { view-timeline: --after-t4 block; view-timeline-inset: 0; animation-timeline: --after-t4; animation-fill-mode: both; transform: none; }
+[data-8b-live] #after .after__photo > img { animation-name: after-figure-after-photo-img-scale; animation-timeline: --after-t1; animation-range: cover 0% cover calc(50% + 10vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes after-figure-after-photo-img-scale { 0% { scale: 1.22; } 100% { scale: 1; } }
+@keyframes after-div-after-panel-rotatex { 0% { rotate: x -78deg; } 100% { rotate: x 0deg; } }
+@keyframes after-div-after-panel-translate { 0% { translate: 0px 30px; } 100% { translate: 0px 0px; } }
+}

@@ -1,0 +1,30 @@
+/* section:rhythm: from the HTML version's <style data-8b-part="section:rhythm"> block */
+@layer template.sections {
+#rhythm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-1); align-items: start; padding: var(--space-1); }
+#rhythm .rhythm__stage { position: sticky; top: var(--nav-h, 78px); height: calc(100svh - var(--nav-h, 78px) - var(--space-1)); min-height: 520px; border-radius: var(--radius-1); overflow: hidden; display: grid; place-items: center; background: var(--color-7); }
+#rhythm .rhythm__field { position: absolute; top: -10%; left: -10%; width: 30%; height: 30%; max-width: none; object-fit: cover; filter: blur(6px) saturate(1.3); transform: scale(4); transform-origin: 0 0; }
+#rhythm .rhythm__stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(200deg, color-mix(in oklab, var(--color-2) 22%, transparent), transparent 50%, color-mix(in oklab, var(--color-6) 24%, transparent)); }
+#rhythm .rhythm__card { position: relative; z-index: 1; width: min(80%, 400px); padding: clamp(20px, 2.2vw, 30px); display: grid; gap: 18px; }
+#rhythm .rhythm__card-head { display: grid; gap: 4px; }
+#rhythm .rhythm__card-head .m-text-4 { color: color-mix(in oklab, var(--color-1) 72%, var(--color-3)); }
+#rhythm .rhythm__dial { position: relative; width: 100%; aspect-ratio: 1; display: grid; place-items: center; }
+#rhythm .rhythm__dial .m-arc { position: absolute; inset: 0; }
+#rhythm .rhythm__labels { position: relative; display: grid; justify-items: center; text-align: center; }
+#rhythm .rhythm__label, #rhythm .rhythm__default { grid-area: 1 / 1; display: grid; justify-items: center; gap: 12px; }
+#rhythm .rhythm__label { display: none; }
+#rhythm .rhythm__labels .m-text-5 { font-size: clamp(28px, 2.6vw, 40px); max-width: 8ch; line-height: 1.02; }
+#rhythm .rhythm__phases { padding: clamp(28px, 3.4vw, 52px); }
+#rhythm .rhythm__intro { display: grid; gap: 20px; padding-bottom: 28px; }
+#rhythm .rhythm__intro .m-text { color: color-mix(in oklab, var(--color-3) 84%, var(--color-2)); }
+#rhythm .rhythm__phase { display: grid; align-content: center; justify-items: start; gap: 16px; min-height: 60svh; padding: 36px 0; border-top: 1px solid color-mix(in oklab, var(--color-3) 16%, transparent); }
+#rhythm .rhythm__phase .m-text-4 { color: color-mix(in oklab, var(--color-3) 76%, var(--color-2)); }
+#rhythm .rhythm__phase .m-text { color: color-mix(in oklab, var(--color-3) 88%, var(--color-2)); }
+@media (max-width: 760px) {
+  #rhythm { grid-template-columns: 1fr; }
+  #rhythm .rhythm__stage { z-index: 2; height: 46svh; min-height: 340px; }
+  #rhythm .rhythm__card { width: min(86%, 300px); padding: 16px; gap: 10px; grid-template-columns: 1fr; }
+  #rhythm .rhythm__dial { width: 62%; justify-self: center; }
+  #rhythm .rhythm__labels .m-text-5 { font-size: 22px; }
+  #rhythm .rhythm__phase { min-height: 0; padding: 30px 0; }
+}
+}

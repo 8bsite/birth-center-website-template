@@ -1,0 +1,4 @@
+/* scene:rooms: from the HTML version's <style data-8b-part="scene:rooms"> block */
+@layer template.scenes {
+  [data-8b-live] #rooms .rooms__band, [data-8b-live] #rooms .rooms__every { will-change: transform; }
+}

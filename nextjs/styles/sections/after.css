@@ -1,0 +1,15 @@
+/* section:after: from the HTML version's <style data-8b-part="section:after"> block */
+@layer template.sections {
+#after { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-1); padding: var(--space-1); }
+#after .after__photo { grid-column: 1 / 6; position: sticky; top: var(--nav-h, 78px); align-self: start; height: calc(100svh - var(--nav-h, 78px) - var(--space-1)); min-height: 480px; border-radius: var(--radius-1); overflow: hidden; }
+#after .after__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; }
+#after .after__letter { grid-column: 6 / 13; display: grid; gap: var(--space-1); perspective: 1400px; }
+#after .after__head { display: grid; gap: 22px; padding: clamp(28px, 3.4vw, 52px); }
+#after .after__days { display: flex; flex-wrap: wrap; gap: 8px; }
+#after .after__panel { padding: clamp(26px, 3vw, 44px); transform-origin: 50% 0; }
+#after .after__panel .m-text-5 { font-size: clamp(24px, 2.3vw, 34px); max-width: 32ch; }
+@media (max-width: 760px) {
+  #after .after__photo, #after .after__letter { grid-column: 1 / -1; }
+  #after .after__photo { position: relative; top: auto; height: auto; min-height: 380px; }
+}
+}

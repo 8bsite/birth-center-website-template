@@ -1,0 +1,19 @@
+/* section:stories: from the HTML version's <style data-8b-part="section:stories"> block */
+@layer template.sections {
+#stories { display: grid; gap: var(--space-1); padding: var(--space-1); }
+#stories .stories__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; padding: clamp(24px, 3vw, 44px); }
+#stories .stories__head .m-text { color: color-mix(in oklab, var(--color-3) 84%, var(--color-2)); max-width: 40ch; }
+#stories .stories__in { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: var(--space-1); min-height: min(72svh, 640px); padding: var(--space-1); transform-origin: 50% 0; }
+#stories .stories__card:nth-child(3) .stories__in { background: var(--color-8); }
+#stories .stories__photo { position: relative; min-height: 320px; border-radius: calc(var(--radius-1) * .7); overflow: hidden; }
+#stories .stories__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#stories .stories__quote { display: grid; align-content: space-between; gap: 28px; padding: clamp(18px, 2.6vw, 40px); }
+#stories .stories__quote blockquote { font-size: clamp(25px, 2.5vw, 38px); line-height: 1.2; }
+#stories .stories__quote .m-text-4 { color: color-mix(in oklab, var(--color-1) 74%, var(--color-3)); }
+#stories .stories__dim { position: absolute; inset: 0; border-radius: inherit; background: var(--color-1); opacity: 0; pointer-events: none; }
+@media (max-width: 760px) {
+  #stories .stories__in { grid-template-columns: 1fr; min-height: 0; }
+  #stories .stories__photo { min-height: 240px; }
+  #stories .stories__quote blockquote { font-size: 23px; }
+}
+}

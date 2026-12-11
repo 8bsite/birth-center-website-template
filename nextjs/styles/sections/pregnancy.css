@@ -1,0 +1,14 @@
+/* section:pregnancy: from the HTML version's <style data-8b-part="section:pregnancy"> block */
+@layer template.sections {
+#pregnancy { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-1); padding: var(--space-1); }
+#pregnancy .pregnancy__intro { grid-column: 1 / 5; display: grid; align-content: space-between; justify-items: start; gap: 28px; padding: clamp(28px, 3.4vw, 52px); }
+#pregnancy .pregnancy__intro .m-text { color: color-mix(in oklab, var(--color-3) 84%, var(--color-2)); }
+#pregnancy .pregnancy__list { grid-column: 5 / 13; padding: clamp(18px, 2.4vw, 36px) clamp(28px, 3.4vw, 52px); }
+#pregnancy .pregnancy__row { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; align-items: baseline; padding: 24px 0; }
+#pregnancy .pregnancy__row + .pregnancy__row { border-top: 1px solid color-mix(in oklab, var(--color-1) 14%, transparent); }
+#pregnancy .pregnancy__row .m-text-5 { font-size: clamp(22px, 2vw, 30px); }
+#pregnancy .pregnancy__row .m-pill-4 { justify-self: start; }
+#pregnancy .pregnancy__row .m-text { color: color-mix(in oklab, var(--color-1) 80%, var(--color-3)); }
+@media (max-width: 960px) { #pregnancy .pregnancy__intro, #pregnancy .pregnancy__list { grid-column: 1 / -1; } }
+@media (max-width: 760px) { #pregnancy .pregnancy__row { grid-template-columns: 1fr; gap: 10px; } }
+}

@@ -1,0 +1,20 @@
+/* scene:classes: from the HTML version's <style data-8b-part="scene:classes"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #classes { --classes-tile: min(34vw, 470px); }
+  [data-8b-live] #classes .classes__stage { height: 100svh; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding: var(--space-1) 0; overflow: clip; }
+  [data-8b-live] #classes .classes__track { display: flex; width: max-content; padding: 0 calc(50vw - var(--classes-tile) / 2 - var(--space-1)); }
+  [data-8b-live] #classes .classes__tile { width: var(--classes-tile); min-height: 0; }
+  [data-8b-live] #classes .classes__tile .classes__blur { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+  [data-8b-live] #classes { --classes-tile: 78vw; }
+}
+}
+@layer template.scenes {
+[data-8b-live] #classes .classes-stage-room { view-timeline: --classes-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #classes .classes-stage-room > .classes-stage-room-space { height: var(--classes-travel); }
+[data-8b-live] #classes .classes__stage { position: sticky; top: 0%; }
+[data-8b-live] #classes .classes__track { animation-name: classes-track; animation-timeline: --classes-t1; animation-range: cover 100vh cover calc(100vh + var(--classes-travel)); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes classes-track { 0% { translate: 0px 0px; } 100% { translate: calc(var(--classes-travel) * -1) 0px; } }
+}

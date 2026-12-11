@@ -1,0 +1,4 @@
+/* layout: from the HTML version's <style data-8b-part="layout"> block */
+@layer template.layout {
+.l-board { display: grid; gap: var(--space-1); padding: 0 var(--space-1); }
+}

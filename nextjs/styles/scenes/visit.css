@@ -1,0 +1,10 @@
+/* scene:visit: from the HTML version's <style data-8b-part="scene:visit"> block */
+@layer template.scenes {
+[data-8b-live] #visit .visit__mark { view-timeline: --visit-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #visit .m-text-2, [data-8b-live] #visit .visit__drift { animation-timeline: --visit-t1; animation-range: cover 0% cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #visit .m-text-2 { animation-name: visit-p-m-text-2-fontweight; }
+[data-8b-live] #visit .visit__drift { animation-name: visit-div-visit-drift-rotate, visit-div-visit-drift-scale; transform: none; }
+@keyframes visit-p-m-text-2-fontweight { 0% { font-weight: 300; } 100% { font-weight: 560; } }
+@keyframes visit-div-visit-drift-rotate { 0% { rotate: -14deg; } 100% { rotate: 0deg; } }
+@keyframes visit-div-visit-drift-scale { 0% { scale: 1.45; } 100% { scale: 1.1; } }
+}
